@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0B1F1C">
 <meta name="description" content="苍岭天路：一款打开即玩的山道摩托骑行游戏。白昼与星夜、三种难度、实时合成的引擎声与山道背景音乐。">
+<link rel="icon" type="image/x-icon" href="./favicon.ico">
+<link rel="shortcut icon" href="./favicon.ico">
 <title>苍岭天路 · 山道摩托骑行</title>
 <style>
 :root {
@@ -1722,7 +1724,7 @@ body[data-mode="night"] .hud-navmap { background: rgba(7, 13, 30, .8); border-co
       <canvas id="navmap-canvas" aria-hidden="true"></canvas>
       <div class="navmap-foot">
         <span>本圈 <b id="navmap-km">0.00</b> km</span>
-        <span class="navmap-lap">环线 1.98 km</span>
+        <span class="navmap-lap">环线 3.95 km</span>
       </div>
     </div>
 
@@ -1878,7 +1880,7 @@ body[data-mode="night"] .hud-navmap { background: rgba(7, 13, 30, .8); border-co
             <ol class="board-list" id="menu-board"></ol>
           </div>
 
-          <p class="pass-note"><span class="note-orb"></span>撞击能量球 <b>≥+100</b>（需 ≥60 km/h，越快分越高）· 路缘 <b>−10</b> · 对向车道 <b>−20</b>（滞留 5 秒收车）· 离开道路 <b>−20</b>（出界 10 秒收车）· 剐蹭同向车 <b>−20</b> · 撞对向车 <b>−30</b></p>
+          <p class="pass-note"><span class="note-orb"></span>撞击能量球 <b>≥+100</b>（需 ≥60 km/h，越快分越高）· 路缘 <b>−10</b> · 对向车道 <b>−20</b>（滞留 5 秒收车）· 离开道路 <b>−20</b>（森林出界 10 秒收车；悬崖 / 桥面 / 陡坡冲出即收车）· 剐蹭同向车 <b>−20</b> · 撞对向车 <b>−30</b></p>
 
           <button type="button" class="start-btn" id="start-btn">
             <kbd>Enter</kbd>
@@ -2038,7 +2040,7 @@ body[data-mode="night"] .hud-navmap { background: rgba(7, 13, 30, .8); border-co
           <div class="rp-item"><span class="rp-dot steep"></span><div><b>鹰嘴陡坡</b><small>越岭发卡弯</small></div></div>
           <span class="rp-arrow">›</span>
           <div class="rp-item"><span class="rp-dot finish"></span><div><b>回到起点</b><small>下坡林道收尾</small></div></div>
-          <div class="rp-total"><b id="map-total-km">1.98</b><small>km / 圈</small></div>
+          <div class="rp-total"><b id="map-total-km">3.95</b><small>km / 圈</small></div>
         </div>
 
         <div class="map-body">
@@ -2077,7 +2079,7 @@ body[data-mode="night"] .hud-navmap { background: rgba(7, 13, 30, .8); border-co
         <div class="map-foot">
           <ul class="map-notes">
             <li>能量球只出现在<b>本侧车道</b>，任意 <b>1 分钟</b>内最多出现 <b>2</b> 颗；车速 <b>≥ 60 km/h</b> 才能撞上，撞上至少 <b>+100</b>，速度越快分越高（低速碰到会直接消散）。</li>
-            <li>驶入对向车道 <b>−20</b>，滞留 <b>5 秒</b>未驶回直接收车；离开道路 <b>−20</b>，出界 <b>10 秒</b>未回到本侧车道同样收车；剐蹭同向车 <b>−20</b>、撞路缘 <b>−10</b>、撞对向来车 <b>−30</b>。</li>
+            <li>驶入对向车道 <b>−20</b>，滞留 <b>5 秒</b>未驶回直接收车；离开道路 <b>−20</b>：<b>悬崖 / 桥面 / 陡坡</b>路段冲出道路立即坠出山道收车，森林路段出界 <b>10 秒</b>未回到本侧车道同样收车；剐蹭同向车 <b>−20</b>、撞路缘 <b>−10</b>、撞对向来车 <b>−30</b>。</li>
             <li>记住六段路的先后与弯向：入弯前先回右车道，氮气留给直道和陡坡。</li>
           </ul>
           <button type="button" class="btn-primary map-start-btn" id="map-start-btn"><kbd>Enter</kbd>按当前规划出发</button>
@@ -2295,23 +2297,23 @@ const DIFFICULTY = {
 };
 
 /* ---------- 山路分段 ----------
- * 总长 854 段，首尾高度闭合。路线：
+ * 总长 1708 段（在原始 854 段基础上整体加倍：每段路段数与纵坡高度同比翻倍，坡度与弯道手感不变），首尾高度闭合。路线：
  * 松林驿道 → 悬崖栈道 → 云脊大桥 → 鹰嘴陡坡 → 回音崖壁 → 下坡林道 → 回到松林驿道
  */
 const TRACK_PIECES = [
-  { zone: 'forest', key: 'forest1', name: '松林驿道', desc: '松风夹道，先热热身', n: 84, curve: 0, dy: 280 },
-  { zone: 'cliff', key: 'cliff1', name: '悬崖栈道', desc: '一侧绝壁，一侧深谷', n: 76, curve: 2.0, dy: 180 },
-  { zone: 'cliff', key: 'cliff1', name: '', desc: '', n: 48, curve: 0, dy: -260 },
-  { zone: 'cliff', key: 'cliff1', name: '', desc: '', n: 72, curve: -2.2, dy: -560 },
-  { zone: 'bridge', key: 'bridge', name: '云脊大桥', desc: '悬索横跨深谷，握稳车把', n: 66, curve: 0, dy: 220 },
-  { zone: 'bridge', key: 'bridge', name: '', desc: '', n: 66, curve: -1.1, dy: -220 },
-  { zone: 'steep', key: 'steep', name: '鹰嘴陡坡', desc: '长坡陡升，油门到底', n: 64, curve: 0, dy: 1500 },
-  { zone: 'steep', key: 'steep', name: '', desc: '', n: 54, curve: 2.3, dy: 420 },
-  { zone: 'steep', key: 'steep', name: '', desc: '', n: 54, curve: -2.3, dy: -360 },
-  { zone: 'steep', key: 'steep', name: '', desc: '', n: 34, curve: 0, dy: -700 },
-  { zone: 'cliff', key: 'cliff2', name: '回音崖壁', desc: '弯急崖高，贴内线走', n: 64, curve: -2.1, dy: -300 },
-  { zone: 'forest', key: 'forest2', name: '下坡林道', desc: '长下坡，松涛一路相送', n: 76, curve: 1.7, dy: -150 },
-  { zone: 'forest', key: 'forest2', name: '', desc: '', n: 96, curve: 0, dy: -50 },
+  { zone: 'forest', key: 'forest1', name: '松林驿道', desc: '松风夹道，先热热身', n: 168, curve: 0, dy: 560 },
+  { zone: 'cliff', key: 'cliff1', name: '悬崖栈道', desc: '一侧绝壁，一侧深谷', n: 152, curve: 2.0, dy: 360 },
+  { zone: 'cliff', key: 'cliff1', name: '', desc: '', n: 96, curve: 0, dy: -520 },
+  { zone: 'cliff', key: 'cliff1', name: '', desc: '', n: 144, curve: -2.2, dy: -1120 },
+  { zone: 'bridge', key: 'bridge', name: '云脊大桥', desc: '悬索横跨深谷，握稳车把', n: 132, curve: 0, dy: 440 },
+  { zone: 'bridge', key: 'bridge', name: '', desc: '', n: 132, curve: -1.1, dy: -440 },
+  { zone: 'steep', key: 'steep', name: '鹰嘴陡坡', desc: '长坡陡升，油门到底', n: 128, curve: 0, dy: 3000 },
+  { zone: 'steep', key: 'steep', name: '', desc: '', n: 108, curve: 2.3, dy: 840 },
+  { zone: 'steep', key: 'steep', name: '', desc: '', n: 108, curve: -2.3, dy: -720 },
+  { zone: 'steep', key: 'steep', name: '', desc: '', n: 68, curve: 0, dy: -1400 },
+  { zone: 'cliff', key: 'cliff2', name: '回音崖壁', desc: '弯急崖高，贴内线走', n: 128, curve: -2.1, dy: -600 },
+  { zone: 'forest', key: 'forest2', name: '下坡林道', desc: '长下坡，松涛一路相送', n: 152, curve: 1.7, dy: -300 },
+  { zone: 'forest', key: 'forest2', name: '', desc: '', n: 192, curve: 0, dy: -100 },
 ];
 
 const ZONE_INFO = {};
@@ -6218,18 +6220,47 @@ function drawBike(P) {
   const bx = baseX;
   const by = baseY + bob;
 
-  // 地面阴影
+  // 交通事故翻滚：追尾同向车 / 撞上对向来车时腾空翻转一整圈，再落地回正
+  const tumbleOn = state.tumbleT > 0 && state.tumbleDur > 0;
+  let tumbleLift = 0;
+  let tumbleSpin = 0;
+  let tumbleDrift = 0;
+  let liftNorm = 0;
+  if (tumbleOn) {
+    const tp = clamp(state.tumbleT / state.tumbleDur, 0, 1);
+    const dirS = state.tumbleDir || 1;
+    if (tp < 0.82) {
+      const a = tp / 0.82;
+      tumbleLift = Math.sin(Math.PI * a) * state.tumbleH * k;
+      tumbleSpin = -dirS * TAU * a; // 0 → 整圈：落地瞬间回到正立
+      tumbleDrift = dirS * Math.sin(Math.PI * a) * 46 * k;
+    } else {
+      // 落地后的回弹小跳
+      const b = (tp - 0.82) / 0.18;
+      tumbleLift = Math.sin(Math.PI * b) * state.tumbleH * 0.2 * k;
+    }
+    liftNorm = clamp(tumbleLift / (state.tumbleH * k || 1), 0, 1);
+  }
+
+  // 地面阴影（腾空时缩小、变淡）
   ctx.save();
-  ctx.globalAlpha = 0.32;
+  ctx.globalAlpha = 0.32 * (1 - liftNorm * 0.45);
   ctx.fillStyle = '#000';
   ctx.beginPath();
-  ctx.ellipse(baseX + Math.sin(lean) * 16, baseY + 5, 128 * k * (1 + Math.abs(lean) * 0.3), 17 * k, 0, 0, TAU);
+  ctx.ellipse(baseX + Math.sin(lean) * 16, baseY + 5, 128 * k * (1 + Math.abs(lean) * 0.3) * (1 - liftNorm * 0.38), 17 * k * (1 - liftNorm * 0.3), 0, 0, TAU);
   ctx.fill();
   ctx.restore();
 
   ctx.save();
-  ctx.translate(bx, by);
+  ctx.translate(bx + tumbleDrift, by - tumbleLift);
   ctx.rotate(lean);
+  if (tumbleSpin !== 0) {
+    // 绕车身中部（约座垫 / 油箱位置）翻转，而不是绕车轮接地点
+    const cy = -150 * k;
+    ctx.translate(0, cy);
+    ctx.rotate(tumbleSpin);
+    ctx.translate(0, -cy);
+  }
   const tailY = (427 - BIKE_GROUND) * k;
   const brakeLit = state.braking && state.screen === 'playing';
 
@@ -6664,6 +6695,10 @@ const state = {
   turnStart: 0,
   shake: 0,
   crashWobble: 0,
+  tumbleT: 0,
+  tumbleDur: 0,
+  tumbleDir: 1,
+  tumbleH: 150,
   energyFlash: 0,
   dangerFlash: 0,
   oncomingArmed: true,
@@ -6705,6 +6740,9 @@ const ONCOMING_LIMIT_SEC = 5;
 const ONCOMING_X = -0.09; // 车头越过双黄线进入对向车道的横向阈值（与驶入对向车道扣分一致）
 // 离开道路（道路外部）上限：连续在路外 10 秒仍未回到路面 / 本侧车道，同样强制结束本局
 const OFFROAD_LIMIT_SEC = 10;
+// 危险路段：悬崖栈道 / 回音崖壁（cliff）、云脊大桥（bridge）、鹰嘴陡坡（steep）——
+// 这些路段冲出道路（路外即深谷 / 桥下悬空）按实际直接坠出山道，游戏立即结束（森林路段仍给予 10 秒返回时限）
+const FALL_ZONE = { cliff: true, bridge: true, steep: true };
 
 const PENALTY = {
   edge: { delta: -10, label: '撞到路缘', cd: 0.95, shake: 7 },
@@ -7189,6 +7227,25 @@ function burstSparks(kind) {
         color: 'smoke', shape: 'circle', alpha: 0.35, grav: -30, drag: 1.5,
       });
     }
+  } else if (kind === 'land') {
+    // 交通事故翻滚后落地：车底扬起一圈尘土与少量火星
+    for (let i = 0; i < 16; i++) {
+      const a = rand(-Math.PI, 0);
+      spawnParticle({
+        x: bx + rand(-46, 46), y: bm.baseY - rand(0, 10),
+        vx: Math.cos(a) * rand(40, 190) + rand(-30, 30), vy: -rand(20, 120),
+        life: rand(0.35, 0.8), max: 0.8, size: rand(6, 14),
+        color: i % 3 ? 'dust' : 'smoke', shape: 'circle', alpha: 0.5, grav: -20, drag: 1.5,
+      });
+    }
+    for (let i = 0; i < 8; i++) {
+      spawnParticle({
+        x: bx + rand(-30, 30), y: bm.baseY - rand(2, 16),
+        vx: rand(-180, 180), vy: -rand(80, 260),
+        life: rand(0.25, 0.5), max: 0.5, size: rand(1.8, 3.6),
+        color: i % 2 ? 'spark' : 'roadEdge', shape: 'rect', rot: rand(0, TAU), vr: rand(-10, 10), grav: 900, drag: 0.6,
+      });
+    }
   } else if (kind === 'boost') {
     for (let i = 0; i < 12; i++) {
       const side = i % 2 ? -1 : 1;
@@ -7212,6 +7269,17 @@ function flashScoreHud(dir) {
   els.hudScore.classList.remove('up', 'down');
   void els.hudScore.offsetWidth;
   els.hudScore.classList.add(dir);
+}
+
+// 交通事故翻滚：追尾同向车 / 撞上对向来车时，摩托车被撞得腾空翻转一整圈再落地回正
+function startTumble(kind) {
+  const strong = kind === 'car';
+  state.tumbleT = 0.0001;
+  state.tumbleDur = strong ? 1.15 : 0.95;
+  state.tumbleH = strong ? 200 : 150;
+  // 翻滚方向：优先顺着碰撞前正在转向的一侧，否则随机
+  const leanDir = state.steerVis < -0.08 ? -1 : state.steerVis > 0.08 ? 1 : 0;
+  state.tumbleDir = leanDir !== 0 ? leanDir : (Math.random() < 0.5 ? -1 : 1);
 }
 
 function applyPenalty(kind) {
@@ -7243,12 +7311,14 @@ function applyPenalty(kind) {
     state.dangerFlash = 0.55;
     burstSparks('same');
     Sound.sfxSame();
+    startTumble('same');
   } else if (kind === 'car') {
     state.carCd = info.cd;
     state.crashWobble = 0.2;
     state.speed *= 0.34;
     burstSparks('crash');
     Sound.sfxCrash();
+    startTumble('car');
   }
 
   addFeed(info.delta, info.label, 'neg');
@@ -7349,11 +7419,13 @@ function renderBoard(el, highlightId, difficulty) {
 /* ---------------- 结算 / 暂停界面 ---------------- */
 function renderGameOver() {
   const d = getDiff();
-  els.overKicker.textContent = state.finishReason === 'wrongway'
-    ? '对向车道滞留 5 秒 · 强制收车'
-    : state.finishReason === 'offroad_timeout'
-      ? '离开道路 10 秒未返回 · 强制收车'
-      : '积分耗尽 · 行程结束';
+  const finishText = {
+    wrongway: '对向车道滞留 5 秒 · 强制收车',
+    offroad_timeout: '离开道路 10 秒未返回 · 强制收车',
+    fall_bridge: '冲出桥面 · 坠入云脊峡谷',
+    fall_cliff: '冲出悬崖 · 坠入深谷',
+  };
+  els.overKicker.textContent = finishText[state.finishReason] || '积分耗尽 · 行程结束';
   els.overPeak.textContent = String(state.peak);
   els.overFinal.textContent = String(state.score);
   els.overDiff.textContent = d.name;
@@ -7450,6 +7522,8 @@ function enterMenu() {
   state.turnStart = 0;
   state.shake = 0;
   state.crashWobble = 0;
+  state.tumbleT = 0;
+  state.tumbleDur = 0;
   state.energyFlash = 0;
   state.dangerFlash = 0;
   state.oncomingArmed = true;
@@ -7515,6 +7589,8 @@ function startGame() {
   state.turnStart = 0;
   state.shake = 0;
   state.crashWobble = 0;
+  state.tumbleT = 0;
+  state.tumbleDur = 0;
   state.energyFlash = 0;
   state.dangerFlash = 0;
   state.oncomingArmed = true;
@@ -7779,8 +7855,15 @@ function updatePlaying(dt) {
     state.oncomingTime = 0;
   }
 
-  // 道路外部滞留计时：驶出路面（|playerX| ≥ 1.65）后连续 10 秒未回到本侧车道，同样强制结束本局
+  // 道路外部判定（|playerX| ≥ 1.65）：
+  // - 悬崖栈道 / 云脊大桥 / 鹰嘴陡坡 / 回音崖壁等危险路段：冲出道路即坠出山道，游戏立即结束；
+  // - 松林驿道 / 下坡林道等森林路段：连续 10 秒未回到本侧车道同样强制结束本局。
   if (Math.abs(state.playerX) >= 1.65) {
+    if (FALL_ZONE[pSeg.zone]) {
+      state.offroadTime = OFFROAD_LIMIT_SEC;
+      endRun(pSeg.zone === 'bridge' ? 'fall_bridge' : 'fall_cliff');
+      return;
+    }
     state.offroadTime += dt;
     if (state.offroadTime >= OFFROAD_LIMIT_SEC) {
       state.offroadTime = OFFROAD_LIMIT_SEC;
@@ -7932,6 +8015,21 @@ function step(dt) {
   state.dangerFlash = Math.max(0, state.dangerFlash - dt * 2.2);
   if (state.crashWobble > 0.0004) state.crashWobble *= Math.exp(-dt * 4.2);
   else state.crashWobble = 0;
+
+  // 交通事故翻滚计时：0 → 0.82 为腾空翻整圈，0.82 → 1 为落地回正并扬起尘土（结算界面也会继续播完）
+  if (state.tumbleT > 0 && state.tumbleDur > 0) {
+    const airEnd = state.tumbleDur * 0.82;
+    const wasAir = state.tumbleT < airEnd;
+    state.tumbleT += dt;
+    if (wasAir && state.tumbleT >= airEnd) {
+      state.shake = Math.max(state.shake, 3.5);
+      burstSparks('land');
+    }
+    if (state.tumbleT >= state.tumbleDur) {
+      state.tumbleT = 0;
+      state.tumbleDur = 0;
+    }
+  }
 
   if (state.zoneBannerTimer > 0 && (state.screen === 'playing' || state.screen === 'countdown')) {
     state.zoneBannerTimer -= dt;
@@ -9881,7 +9979,7 @@ function drawSharePoster(data) {
   c.font = `700 19px ${bodyFont}`;
   c.textAlign = 'left';
   c.textBaseline = 'alphabetic';
-  c.fillText('路线足迹 · 单圈 1.98 km', px + 38, py + 398);
+  c.fillText(`路线足迹 · 单圈 ${ROUTE_KM.toFixed(2)} km`, px + 38, py + 398);
 
   const sp_zoneCols = ['#2F8A66', '#E0802F', '#2E86C8', '#D8472B', '#C96A2B', '#2F8A66'];
   const sp_routePts = [
@@ -10287,6 +10385,9 @@ function initNavMap() {
   NAVID.lastZone = -1;
   NAVID.lastKm = '';
   navEls.canvas.style.aspectRatio = `${NAVID.w} / ${NAVID.h}`;
+  // 环线总长随赛道数据自动更新（赛道加倍后显示当前实际里程）
+  const lapEl = $('.navmap-lap');
+  if (lapEl) lapEl.textContent = `环线 ${ROUTE_KM.toFixed(2)} km`;
 }
 
 // 小导航图使用与主画面一致的渲染插值位置，位置指针移动才够平滑
