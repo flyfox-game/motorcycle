@@ -1418,6 +1418,251 @@ body[data-mode="night"] .gauge-bg { fill: rgba(7, 13, 30, .88); stroke: rgba(190
   .map-profile { margin-top: 6px; }
 }
 
+/* ============================================================
+   分享战绩（结算界面 -> 分享面板）
+   ============================================================ */
+.btn-share { padding: 0 14px; gap: 6px; font-size: 13.5px; flex: 0 1 auto; }
+.btn-share svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; }
+.sheet-shell-share { width: min(900px, 100%); }
+.sheet-share { padding: clamp(14px, 2.2vh, 22px) clamp(16px, 2.4vw, 28px) clamp(14px, 2vh, 20px); }
+.share-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.share-head .sheet-title { font-size: clamp(28px, 3vw, 38px); }
+.share-body { display: flex; gap: clamp(14px, 2vw, 22px); margin-top: 10px; align-items: flex-start; }
+.share-poster-wrap { flex: 0 0 276px; display: flex; flex-direction: column; align-items: center; min-width: 0; }
+#share-poster { display: block; width: 100%; height: auto; aspect-ratio: 720 / 1000; background: #152622; box-shadow: 0 12px 26px rgba(10, 20, 18, .32); border: 1px solid rgba(21, 38, 34, .16); }
+.share-poster-hint { margin: 7px 0 0; font-size: 10.5px; line-height: 1.5; color: var(--ink-3); text-align: center; letter-spacing: .02em; }
+.share-side { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+.share-summary { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 8px; padding: 8px 12px; background: rgba(21, 38, 34, .06); border-left: 4px solid var(--vermilion); font-size: 12px; color: var(--ink-2); line-height: 1.5; }
+.share-summary b { font-family: var(--font-num); font-weight: 800; font-size: 20px; color: var(--ink); line-height: 1; }
+.share-summary .share-badge { display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 2px; background: var(--pine); color: var(--paper); font-size: 10.5px; font-weight: 700; letter-spacing: .04em; }
+.share-summary .share-badge.new { background: var(--vermilion); }
+.share-label { display: block; margin: 10px 0 4px; font-size: 11px; font-weight: 700; letter-spacing: .16em; color: var(--ink-2); }
+.share-text-box { min-height: 104px; max-height: 176px; overflow: auto; padding: 9px 12px; background: rgba(255, 252, 244, .66); border: 1px solid rgba(21, 38, 34, .18); color: var(--ink); font-size: 12.5px; line-height: 1.72; white-space: pre-wrap; word-break: break-word; user-select: text; -webkit-user-select: text; scrollbar-width: thin; cursor: text; }
+.share-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.share-primary { flex: 0 0 auto; width: 100%; height: 46px; padding: 0 16px; gap: 8px; font-size: 14.5px; }
+.share-primary svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.share-btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.share-opt { height: 40px; padding: 0 10px; font-size: 13px; font-weight: 600; letter-spacing: .03em; }
+.share-opt.span-2 { grid-column: 1 / -1; }
+.share-note { margin: 10px 0 0; font-size: 10.8px; line-height: 1.65; color: var(--ink-3); }
+.share-toast { margin-top: 9px; align-self: flex-start; display: inline-flex; align-items: center; max-width: 100%; padding: 5px 11px; border-radius: 99px; background: var(--ink); color: var(--paper); font-size: 11.5px; font-weight: 600; line-height: 1.4; letter-spacing: .02em; opacity: 0; transform: translateY(-3px); transition: opacity .2s ease, transform .2s ease; pointer-events: none; }
+.share-toast.show { opacity: 1; transform: translateY(0); }
+.sheet-over .sheet-actions { gap: 8px; }
+@media (max-width: 760px) {
+  .share-body { flex-direction: column; align-items: center; }
+  .share-poster-wrap { flex: 0 0 auto; width: min(232px, 72vw); }
+  .share-side { width: 100%; }
+  .share-text-box { min-height: 92px; max-height: 130px; font-size: 12px; }
+  .share-opt { font-size: 12.5px; padding: 0 6px; letter-spacing: .01em; }
+  .sheet-over .sheet-actions { gap: 7px; }
+  .sheet-over .btn-share { flex: 1 1 auto; padding: 0 10px; }
+  .sheet-over .btn-ghost { padding: 0 10px; font-size: 13px; }
+  .sheet-over .btn-primary { padding: 0 12px; }
+}
+
+/* ============================================================
+   GitHub 仓库入口（页面右上角）
+   ============================================================ */
+.icon-btn.github-link { text-decoration: none; }
+.icon-btn.github-link svg { width: 20px; height: 20px; fill: currentColor; stroke: none; }
+@media (max-width: 760px) {
+  .icon-btn.github-link svg { width: 18px; height: 18px; }
+}
+
+/* ============================================================
+   骑行小导航图（HUD 右上角，纯展示、不拦截任何操作）
+   ============================================================ */
+.hud-navmap {
+  position: absolute;
+  right: clamp(12px, 2vw, 28px);
+  top: calc(clamp(12px, 2.2vh, 24px) + 52px);
+  width: 178px;
+  padding: 6px 8px 6px;
+  border-radius: 10px;
+  background: rgba(11, 26, 24, .74);
+  border: 1px solid rgba(243, 236, 217, .18);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, .22);
+  backdrop-filter: blur(6px);
+  color: var(--hud-text);
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+body[data-mode="night"] .hud-navmap { background: rgba(7, 13, 30, .8); border-color: rgba(185, 200, 235, .2); }
+.navmap-head { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; letter-spacing: .06em; line-height: 1.3; }
+.navmap-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--amber); flex: 0 0 auto; box-shadow: 0 0 0 2.5px rgba(242, 177, 52, .22); transition: background .3s ease; }
+.navmap-title { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.navmap-idx { flex: 0 0 auto; font-family: var(--font-num); font-size: 10.5px; font-weight: 700; color: rgba(243, 236, 217, .66); letter-spacing: .04em; }
+#navmap-canvas { display: block; width: 100%; height: auto; aspect-ratio: 200 / 104; margin-top: 2px; }
+.navmap-foot { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; margin-top: 1px; font-size: 10px; line-height: 1.4; letter-spacing: .02em; color: rgba(243, 236, 217, .64); white-space: nowrap; }
+.navmap-foot b { font-family: var(--font-num); font-size: 11.5px; font-weight: 700; color: var(--amber); }
+
+/* 对向车道滞留警告（连续 5 秒未驶回本侧车道即强制收车） */
+.hud-wrongway {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(150px, 26vh, 260px);
+  transform: translateX(-50%) translateY(6px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px 7px 8px;
+  border-radius: 99px;
+  background: rgba(64, 12, 10, .88);
+  border: 1px solid rgba(255, 140, 110, .65);
+  color: #FFE9DF;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .05em;
+  white-space: nowrap;
+  backdrop-filter: blur(5px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .18s ease, transform .18s ease, visibility .18s ease;
+  pointer-events: none;
+}
+.hud-wrongway.show { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); animation: wwPulse .9s ease-in-out infinite; }
+.ww-badge { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 99px; background: #E4572E; color: #FFF6E8; font-size: 12px; font-weight: 800; letter-spacing: .12em; }
+.ww-text { color: #FFD9CC; font-weight: 600; }
+.ww-count { font-weight: 700; color: #FFD166; letter-spacing: .02em; }
+.ww-count b { font-family: var(--font-num); font-size: 17px; font-weight: 800; color: #FFE08A; margin-right: 1px; font-variant-numeric: tabular-nums; }
+@keyframes wwPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(228, 87, 46, .6); }
+  50% { box-shadow: 0 0 0 9px rgba(228, 87, 46, 0); }
+}
+/* 离开道路（道路外部）超时警告：琥珀警示色 */
+.hud-wrongway.offroad { background: rgba(70, 40, 8, .9); border-color: rgba(255, 190, 110, .68); color: #FFF0DC; }
+.hud-wrongway.offroad .ww-badge { background: #F2A23A; color: #2A1704; }
+.hud-wrongway.offroad .ww-text { color: #FFE3BF; }
+.hud-wrongway.offroad .ww-count b { color: #FFE9B0; }
+@media (max-width: 760px) {
+  /* 手机端：警告放到左下角（触控方向键上方、码表左侧），避免被路段横幅遮挡 */
+  .hud-wrongway { left: 10px; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); transform: translateY(6px); padding: 5px 10px 5px 6px; gap: 5px; font-size: 11px; }
+  .hud-wrongway.show { transform: translateY(0); }
+  .ww-badge { font-size: 10.5px; padding: 1px 7px; }
+  .ww-text { display: none; }
+  .ww-count b { font-size: 14px; }
+  .hud-navmap { right: 10px; top: 102px; width: 124px; padding: 5px 6px 5px; border-radius: 8px; }
+  .navmap-head { font-size: 9.5px; gap: 4px; letter-spacing: .03em; }
+  .navmap-idx { font-size: 9px; }
+  .navmap-foot { font-size: 9px; }
+  .navmap-foot b { font-size: 10px; }
+  .navmap-lap { display: none; }
+}
+
+/* ============================================================
+   本地排行榜总览（查看本机保存的全部历史成绩）
+   ============================================================ */
+.board-head-tools { display: inline-flex; align-items: baseline; gap: 8px; min-width: 0; }
+.board-all-btn {
+  padding: 1px 8px; border: 1px solid rgba(21, 38, 34, .3); border-radius: 99px;
+  font-family: var(--font-body); font-size: 10.5px; font-weight: 700; letter-spacing: .04em;
+  color: var(--ink); background: rgba(255, 252, 244, .55); white-space: nowrap;
+  transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+.board-all-btn:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.sheet-shell-board { width: min(840px, 100%); }
+.sheet-board { padding: clamp(15px, 2.3vh, 24px) clamp(16px, 2.6vw, 30px) clamp(14px, 2vh, 20px); }
+.board-modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.board-modal-head .sheet-title { font-size: clamp(28px, 3vw, 38px); }
+.board-summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin-top: 12px; background: rgba(21, 38, 34, .16); border: 1px solid rgba(21, 38, 34, .16); }
+.board-sum-item { background: #F4EDDB; padding: 7px 10px 8px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.board-sum-item span { font-size: 10px; letter-spacing: .1em; color: var(--ink-3); white-space: nowrap; }
+.board-sum-item b { font-family: var(--font-num); font-weight: 800; font-size: 23px; line-height: 1.05; color: var(--ink); white-space: nowrap; }
+.board-sum-item b small { font-family: var(--font-body); font-size: 10px; font-weight: 500; color: var(--ink-3); margin-left: 2px; }
+.board-sum-item.hot b { color: var(--vermilion); }
+.board-modal-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; margin-top: 11px; }
+.board-tabs { display: inline-flex; gap: 2px; padding: 2px; background: rgba(21, 38, 34, .08); border: 1px solid rgba(21, 38, 34, .16); border-radius: 3px; }
+.board-tab {
+  padding: 5px 16px; border: none; border-radius: 2px; background: transparent;
+  font-family: var(--font-body); font-size: 12.5px; font-weight: 700; letter-spacing: .08em; color: var(--ink-2);
+  transition: background .15s ease, color .15s ease;
+}
+.board-tab:hover { color: var(--ink); }
+.board-tab.active { background: var(--ink); color: var(--paper); }
+.board-modal-note { font-size: 10.5px; color: var(--ink-3); letter-spacing: .02em; white-space: nowrap; }
+.board-cols, .board-row {
+  display: grid;
+  grid-template-columns: 44px minmax(88px, 1.15fr) minmax(78px, 1.1fr) minmax(56px, .85fr) minmax(52px, .75fr) 54px minmax(118px, 1.3fr);
+  align-items: center; gap: 4px 8px;
+}
+.board-cols { margin-top: 9px; padding: 0 10px 5px; border-bottom: 1.5px solid rgba(21, 38, 34, .28); font-size: 10px; font-weight: 700; letter-spacing: .08em; color: var(--ink-3); white-space: nowrap; }
+.board-table { list-style: none; margin: 0; padding: 0; max-height: clamp(190px, 36vh, 330px); overflow-y: auto; scrollbar-width: thin; }
+.board-row { padding: 6px 10px; border-bottom: 1px solid rgba(21, 38, 34, .1); font-size: 12px; color: var(--ink-2); }
+.board-row:last-child { border-bottom: none; }
+.br-rank { display: inline-flex; align-items: center; justify-content: flex-start; }
+.br-medal { display: inline-flex; align-items: center; justify-content: center; width: 23px; height: 23px; border-radius: 50%; font-family: var(--font-num); font-weight: 800; font-size: 12.5px; color: #12231F; letter-spacing: 0; }
+.br-medal.m1 { background: linear-gradient(145deg, #FFE08A, #E8A317); box-shadow: 0 0 0 1.5px rgba(21, 38, 34, .38); }
+.br-medal.m2 { background: linear-gradient(145deg, #E9EEF0, #98A7AD); box-shadow: 0 0 0 1.5px rgba(21, 38, 34, .32); }
+.br-medal.m3 { background: linear-gradient(145deg, #F0B48A, #B5622F); color: #FFF6E6; box-shadow: 0 0 0 1.5px rgba(21, 38, 34, .32); }
+.br-rank-num { font-family: var(--font-num); font-weight: 800; font-size: 13.5px; color: var(--ink-3); letter-spacing: .04em; padding-left: 3px; }
+.br-score { display: inline-flex; align-items: baseline; gap: 2px; white-space: nowrap; }
+.br-score b { font-family: var(--font-num); font-weight: 800; font-size: 19px; color: var(--ink); line-height: 1; letter-spacing: .01em; }
+.br-score small { font-size: 10px; color: var(--ink-3); font-weight: 500; }
+.br-now { font-style: normal; margin-left: 5px; padding: 1px 5px; border-radius: 2px; background: var(--vermilion); color: #FFF6E6; font-size: 9.5px; font-weight: 700; letter-spacing: .04em; }
+.br-dist, .br-time, .br-box { white-space: nowrap; font-family: var(--font-num); font-weight: 600; font-size: 12.5px; color: var(--ink-2); letter-spacing: .01em; }
+.br-mode { white-space: nowrap; }
+.br-chip { display: inline-flex; align-items: center; padding: 1px 7px; border-radius: 2px; font-style: normal; font-size: 10.5px; font-weight: 700; letter-spacing: .04em; }
+.br-chip.day { background: rgba(42, 124, 153, .15); color: #1B627A; }
+.br-chip.night { background: #243457; color: #EDE6CF; }
+.br-date { font-family: var(--font-num); font-weight: 600; font-size: 11.5px; color: var(--ink-3); white-space: nowrap; letter-spacing: .01em; }
+.board-row.current { background: rgba(242, 177, 52, .26); box-shadow: inset 3px 0 0 var(--vermilion); }
+.board-row.current .br-rank-num { color: var(--vermilion); }
+.board-empty-row { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 28px 12px 26px; text-align: center; }
+.board-empty-row b { font-size: 15px; color: var(--ink); letter-spacing: .06em; }
+.board-empty-row span { font-size: 11.5px; color: var(--ink-3); line-height: 1.6; }
+.board-modal-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 12px; margin-top: 10px; }
+.board-clear { padding: 4px 2px; border: none; background: none; font-family: var(--font-body); font-size: 12px; font-weight: 600; color: var(--ink-3); text-decoration: underline; text-underline-offset: 3px; }
+.board-clear:hover { color: var(--vermilion); }
+.board-clear.confirm { color: #B3261E; font-weight: 800; text-decoration: none; }
+.board-foot-tip { font-size: 10.5px; color: var(--ink-3); letter-spacing: .02em; }
+@media (max-width: 760px) {
+  .board-summary { grid-template-columns: repeat(2, 1fr); }
+  .board-sum-item b { font-size: 20px; }
+  .board-modal-note { display: none; }
+  .board-cols { display: none; }
+  .board-table { max-height: 42vh; margin-top: 8px; }
+  .board-row { grid-template-columns: 30px 76px 1fr 44px 92px; gap: 4px 6px; padding: 7px 6px; }
+  .br-time, .br-box { display: none; }
+  .br-score b { font-size: 17px; }
+  .br-medal { width: 21px; height: 21px; font-size: 11.5px; }
+  .br-date { font-size: 10px; }
+  .board-tab { padding: 5px 13px; font-size: 12px; }
+}
+
+/* ============================================================
+   退出游戏（键盘按钮 Q / 按钮触发，退出时展示目前的本地排行）
+   ============================================================ */
+.menu-bottom-side { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: flex-end; margin-left: auto; }
+.menu-exit-btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 4px 6px; border: none; background: none;
+  font-family: var(--font-body); font-size: 12.5px; font-weight: 600; letter-spacing: .06em;
+  color: rgba(243, 227, 210, .9); white-space: nowrap;
+  transition: color .15s ease;
+}
+.menu-exit-btn:hover { color: var(--amber); }
+.menu-exit-btn kbd { height: 22px; min-width: 22px; }
+.btn-exit { margin-left: auto; }
+.sheet-shell-exit { width: min(840px, 100%); }
+.sheet-exit { padding: clamp(15px, 2.3vh, 24px) clamp(16px, 2.6vw, 30px) clamp(14px, 2vh, 20px); }
+.sheet-exit .sheet-title { font-size: clamp(28px, 3vw, 38px); }
+.exit-lede { margin: 9px 0 0; font-size: 12.5px; line-height: 1.7; color: var(--ink-2); letter-spacing: .02em; }
+.exit-lede b { color: var(--ink); font-weight: 700; font-family: var(--font-num); font-size: 14px; }
+.exit-table { max-height: clamp(150px, 30vh, 280px); }
+.exit-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; margin-top: 13px; }
+.exit-close-tab { flex: 0 0 auto; min-width: 150px; }
+.exit-tip { margin: 9px 0 0; font-size: 10.8px; line-height: 1.6; color: var(--ink-3); letter-spacing: .02em; }
+.exit-tip.strong { color: #B3261E; font-weight: 700; }
+@media (max-width: 760px) {
+  .menu-bottom-side { margin-left: 0; justify-content: flex-end; width: 100%; }
+  .menu-exit-btn { font-size: 13px; padding: 8px 10px; }
+  .btn-exit { margin-left: 0; }
+  .exit-close-tab { flex: 1 1 100%; }
+  .exit-table { max-height: 34vh; }
+  .sheet-over .btn-exit, .sheet-pause .btn-exit { flex: 1 1 100%; justify-content: center; }
+}
+
 </style>
 </head>
 <body data-mode="day">
@@ -1446,6 +1691,13 @@ body[data-mode="night"] .gauge-bg { fill: rgba(7, 13, 30, .88); stroke: rgba(190
       <span id="zone-chip-slope">坡度 0%</span>
     </div>
 
+    <!-- 滞留警告：对向车道 5 秒 / 道路外部 10 秒未驶回本侧车道即强制收车 -->
+    <div class="hud-wrongway" id="wrongway-warn" aria-live="assertive">
+      <span class="ww-badge" id="wrongway-badge">逆行</span>
+      <span class="ww-text" id="wrongway-text">对向车道滞留</span>
+      <span class="ww-count"><b id="wrongway-left">5.0</b> 秒后收车</span>
+    </div>
+
     <div class="hud-actions">
       <button class="icon-btn" id="hud-map" type="button" aria-label="查看路线图" title="路线图 (M)">
         <svg class="stroke-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 6.4l5.2-1.9 6.4 2 5.2-1.9v13l-5.2 1.9-6.4-2-5.2 1.9z"/><path d="M8.8 4.5v13M15.2 6.5v13"/><circle cx="15.2" cy="11" r="1.7" fill="currentColor" stroke="none"/></svg>
@@ -1455,6 +1707,23 @@ body[data-mode="night"] .gauge-bg { fill: rgba(7, 13, 30, .88); stroke: rgba(190
       <button class="icon-btn" id="hud-pause" type="button" aria-label="暂停游戏" title="暂停 (Esc / P)">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
       </button>
+      <a class="icon-btn github-link" href="https://github.com/flyfox-game/motorcycle" target="_blank" rel="noopener noreferrer" aria-label="GitHub 仓库" title="GitHub 仓库 · flyfox-game/motorcycle">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+    </div>
+
+    <!-- 骑行小导航图：显示当前在环线中的位置，纯展示、不拦截任何操作 -->
+    <div class="hud-navmap" id="hud-navmap" aria-label="骑行位置导航图">
+      <div class="navmap-head">
+        <span class="navmap-dot" id="navmap-dot"></span>
+        <span class="navmap-title" id="navmap-zone">松林驿道</span>
+        <span class="navmap-idx" id="navmap-idx">1/6</span>
+      </div>
+      <canvas id="navmap-canvas" aria-hidden="true"></canvas>
+      <div class="navmap-foot">
+        <span>本圈 <b id="navmap-km">0.00</b> km</span>
+        <span class="navmap-lap">环线 1.98 km</span>
+      </div>
     </div>
 
     <div class="hud-readouts">
@@ -1531,6 +1800,9 @@ body[data-mode="night"] .gauge-bg { fill: rgba(7, 13, 30, .88); stroke: rgba(190
         <div class="scene-tools">
           <button class="icon-btn paper" id="menu-mode" type="button" aria-label="切换白天黑夜" title="切换白天 / 黑夜"></button>
           <button class="icon-btn paper" id="menu-sound" type="button" aria-label="开关声音" title="开关声音"></button>
+          <a class="icon-btn paper github-link" href="https://github.com/flyfox-game/motorcycle" target="_blank" rel="noopener noreferrer" aria-label="GitHub 仓库" title="GitHub 仓库 · flyfox-game/motorcycle">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+          </a>
         </div>
       </div>
     </header>
@@ -1598,12 +1870,15 @@ body[data-mode="night"] .gauge-bg { fill: rgba(7, 13, 30, .88); stroke: rgba(190
           <div class="pass-section board-section">
             <div class="board-head">
               <h3>山道英雄榜</h3>
-              <span id="board-sub">中等 · 按最高积分</span>
+              <span class="board-head-tools">
+                <span id="board-sub">中等 · 按最高积分</span>
+                <button type="button" class="board-all-btn" id="menu-board-all" title="查看本机保存的全部历史成绩">本地排行 ›</button>
+              </span>
             </div>
             <ol class="board-list" id="menu-board"></ol>
           </div>
 
-          <p class="pass-note"><span class="note-orb"></span>撞击能量球 <b>+100</b> · 路缘 <b>−10</b> · 对向车道 <b>−20</b> · 离开道路 <b>−20</b> · 剐蹭同向车 <b>−20</b> · 撞对向车 <b>−30</b></p>
+          <p class="pass-note"><span class="note-orb"></span>撞击能量球 <b>≥+100</b>（需 ≥60 km/h，越快分越高）· 路缘 <b>−10</b> · 对向车道 <b>−20</b>（滞留 5 秒收车）· 离开道路 <b>−20</b>（出界 10 秒收车）· 剐蹭同向车 <b>−20</b> · 撞对向车 <b>−30</b></p>
 
           <button type="button" class="start-btn" id="start-btn">
             <kbd>Enter</kbd>
@@ -1624,7 +1899,12 @@ body[data-mode="night"] .gauge-bg { fill: rgba(7, 13, 30, .88); stroke: rgba(190
         <span class="ctrl"><span class="keys"><kbd>M</kbd></span>路线图</span>
         <span class="ctrl"><span class="keys"><kbd class="wide">Esc</kbd></span>暂停菜单</span>
       </div>
-      <p class="menu-foot-note">全程实时合成引擎声与背景音乐 · 点击页面任意处开启声音</p>
+      <div class="menu-bottom-side">
+        <p class="menu-foot-note">全程实时合成引擎声与背景音乐 · 点击页面任意处开启声音</p>
+        <button type="button" class="menu-exit-btn" id="menu-exit-btn" title="退出游戏并查看目前的本地排行 (Q)">
+          <span class="keys"><kbd>Q</kbd></span>退出游戏
+        </button>
+      </div>
     </footer>
   </section>
 
@@ -1669,8 +1949,9 @@ body[data-mode="night"] .gauge-bg { fill: rgba(7, 13, 30, .88); stroke: rgba(190
           <button type="button" class="btn-ghost" id="restart-btn">重新出发</button>
           <button type="button" class="btn-ghost btn-compact" id="pause-map-btn"><kbd>M</kbd>路线图</button>
           <button type="button" class="btn-text" id="pause-menu-btn">主菜单 <kbd>Esc</kbd></button>
+          <button type="button" class="btn-text btn-exit" id="pause-exit-btn"><kbd>Q</kbd>退出游戏</button>
         </div>
-        <p class="sheet-hint"><kbd>←</kbd><kbd>→</kbd> 转向　<kbd>↑</kbd> 加速　<kbd>↓</kbd> 减速　<kbd>空格</kbd> 氮气冲刺　<kbd>M</kbd> 路线图　<kbd>Esc</kbd> / <kbd>P</kbd> 暂停</p>
+        <p class="sheet-hint"><kbd>←</kbd><kbd>→</kbd> 转向　<kbd>↑</kbd> 加速　<kbd>↓</kbd> 减速　<kbd>空格</kbd> 氮气冲刺　<kbd>M</kbd> 路线图　<kbd>Esc</kbd> / <kbd>P</kbd> 暂停　<kbd>Q</kbd> 退出</p>
       </div>
     </div>
   </section>
@@ -1702,7 +1983,7 @@ body[data-mode="night"] .gauge-bg { fill: rgba(7, 13, 30, .88); stroke: rgba(190
           <div class="result-cell"><span>行驶里程</span><b><i id="over-distance">0.00</i><small> km</small></b></div>
           <div class="result-cell"><span>骑行用时</span><b><i id="over-time">0:00</i></b></div>
           <div class="result-cell"><span>平均时速</span><b><i id="over-avg">0</i><small> km/h</small></b></div>
-          <div class="result-cell good"><span>撞击能量球</span><b><i id="over-boxes">0</i><small> 次 +100</small></b></div>
+          <div class="result-cell good"><span>撞击能量球</span><b><i id="over-boxes">0</i><small> 次 · 速度越高分越高</small></b></div>
           <div class="result-cell bad"><span>撞到路缘</span><b><i id="over-edge">0</i><small> 次 −10</small></b></div>
           <div class="result-cell bad"><span>离开道路</span><b><i id="over-offroad">0</i><small> 次 −20</small></b></div>
           <div class="result-cell bad"><span>驶入对向车道</span><b><i id="over-oncoming">0</i><small> 次 −20</small></b></div>
@@ -1712,13 +1993,21 @@ body[data-mode="night"] .gauge-bg { fill: rgba(7, 13, 30, .88); stroke: rgba(190
 
         <div class="over-board-head">
           <h3>山道英雄榜</h3>
-          <span id="over-board-sub">中等 · 按最高积分</span>
+          <span class="board-head-tools">
+            <span id="over-board-sub">中等 · 按最高积分</span>
+            <button type="button" class="board-all-btn" id="over-board-all" title="查看本机保存的全部历史成绩">本地排行 ›</button>
+          </span>
         </div>
         <ol class="board-list over-board" id="over-board"></ol>
 
         <div class="sheet-actions">
           <button type="button" class="btn-primary" id="again-btn"><kbd>Enter</kbd>再跑一趟</button>
+          <button type="button" class="btn-ghost btn-share" id="share-btn" title="把本局成绩分享给好友">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></svg>
+            分享成绩
+          </button>
           <button type="button" class="btn-ghost" id="over-menu-btn">返回主菜单 <kbd>Esc</kbd></button>
+          <button type="button" class="btn-text btn-exit" id="over-exit-btn"><kbd>Q</kbd>退出游戏</button>
         </div>
       </div>
     </div>
@@ -1787,11 +2076,117 @@ body[data-mode="night"] .gauge-bg { fill: rgba(7, 13, 30, .88); stroke: rgba(190
 
         <div class="map-foot">
           <ul class="map-notes">
-            <li>能量球只出现在<b>本侧车道</b>，任意 <b>1 分钟</b>内最多出现 <b>2</b> 颗，撞上 <b>+100</b>；驶入对向车道 <b>−20</b>、剐蹭同向车 <b>−20</b>、撞路缘 <b>−10</b>、离开道路 <b>−20</b>、撞对向来车 <b>−30</b>。</li>
+            <li>能量球只出现在<b>本侧车道</b>，任意 <b>1 分钟</b>内最多出现 <b>2</b> 颗；车速 <b>≥ 60 km/h</b> 才能撞上，撞上至少 <b>+100</b>，速度越快分越高（低速碰到会直接消散）。</li>
+            <li>驶入对向车道 <b>−20</b>，滞留 <b>5 秒</b>未驶回直接收车；离开道路 <b>−20</b>，出界 <b>10 秒</b>未回到本侧车道同样收车；剐蹭同向车 <b>−20</b>、撞路缘 <b>−10</b>、撞对向来车 <b>−30</b>。</li>
             <li>记住六段路的先后与弯向：入弯前先回右车道，氮气留给直道和陡坡。</li>
           </ul>
           <button type="button" class="btn-primary map-start-btn" id="map-start-btn"><kbd>Enter</kbd>按当前规划出发</button>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 分享战绩 ============ -->
+  <section id="share-modal" class="overlay hidden" aria-label="分享战绩">
+    <div class="sheet-shell sheet-shell-share">
+      <div class="sheet sheet-share">
+        <div class="share-head">
+          <div>
+            <p class="sheet-kicker">晒一晒 · 把山风分享给好友</p>
+            <h2 class="sheet-title">分享战绩</h2>
+          </div>
+          <button type="button" class="map-close-btn" id="share-close-btn"><kbd>Esc</kbd>关闭</button>
+        </div>
+        <div class="share-body">
+          <div class="share-poster-wrap">
+            <canvas id="share-poster" width="720" height="1000" aria-label="战绩分享海报预览"></canvas>
+            <p class="share-poster-hint">保存海报发给好友，手机端也可以长按图片保存到相册</p>
+          </div>
+          <div class="share-side">
+            <div class="share-summary" id="share-summary"></div>
+            <span class="share-label">分享文案</span>
+            <div class="share-text-box" id="share-text" tabindex="0" aria-label="分享文案内容"></div>
+            <div class="share-actions">
+              <button type="button" class="btn-primary share-primary" id="share-native-btn">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></svg>
+                <span id="share-native-label">分享给好友</span>
+              </button>
+              <div class="share-btn-grid">
+                <button type="button" class="btn-ghost share-opt" id="share-copy-text-btn">复制分享文案</button>
+                <button type="button" class="btn-ghost share-opt" id="share-copy-link-btn">复制游戏链接</button>
+                <button type="button" class="btn-ghost share-opt span-2" id="share-save-poster-btn">保存战绩海报 PNG</button>
+              </div>
+            </div>
+            <p class="share-note" id="share-capability-note">分享文案里已附上游戏链接，好友打开即可游玩；海报可保存后发到聊天或朋友圈。</p>
+            <div class="share-toast" id="share-toast" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 本地排行榜总览 ============ -->
+  <section id="board-modal" class="overlay hidden" aria-label="本地排行榜">
+    <div class="sheet-shell sheet-shell-board">
+      <div class="sheet sheet-board">
+        <div class="board-modal-head">
+          <div>
+            <p class="sheet-kicker">本地记录 · 仅保存在这台设备</p>
+            <h2 class="sheet-title">本地排行榜</h2>
+          </div>
+          <button type="button" class="map-close-btn" id="board-close-btn"><kbd>Esc</kbd>关闭</button>
+        </div>
+        <div class="board-summary" id="board-summary"></div>
+        <div class="board-modal-bar">
+          <div class="board-tabs" id="board-tabs" role="group" aria-label="选择难度">
+            <button type="button" class="board-tab" data-diff="easy" aria-pressed="false">简单</button>
+            <button type="button" class="board-tab" data-diff="medium" aria-pressed="false">中等</button>
+            <button type="button" class="board-tab" data-diff="hard" aria-pressed="false">困难</button>
+          </div>
+          <span class="board-modal-note" id="board-modal-note">按单局最高积分排序 · 每档保留前 20 名</span>
+        </div>
+        <div class="board-cols" aria-hidden="true">
+          <span>名次</span><span>最高积分</span><span>行驶里程</span><span>骑行用时</span><span>能量球</span><span>天色</span><span>完成时间</span>
+        </div>
+        <ol class="board-table" id="board-list"></ol>
+        <div class="board-modal-foot">
+          <button type="button" class="board-clear" id="board-clear-btn">清空该难度记录</button>
+          <span class="board-foot-tip">记录只保存在本机浏览器，不会上传到网络</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 退出游戏（展示目前的本地排行） ============ -->
+  <section id="exit-screen" class="overlay hidden" aria-label="退出游戏">
+    <div class="sheet-shell sheet-shell-exit">
+      <div class="sheet sheet-exit">
+        <div class="board-modal-head">
+          <div>
+            <p class="sheet-kicker">引擎熄火 · 感谢骑行</p>
+            <h2 class="sheet-title">已退出游戏</h2>
+          </div>
+          <span class="stamp">收车</span>
+        </div>
+        <p class="exit-lede" id="exit-lede">引擎熄火，山风先替你记着这一程。下面是这台设备上目前的本地排行：</p>
+        <div class="board-summary" id="exit-summary"></div>
+        <div class="board-modal-bar">
+          <div class="board-tabs" id="exit-tabs" role="group" aria-label="选择难度">
+            <button type="button" class="board-tab" data-diff="easy" aria-pressed="false">简单</button>
+            <button type="button" class="board-tab" data-diff="medium" aria-pressed="false">中等</button>
+            <button type="button" class="board-tab" data-diff="hard" aria-pressed="false">困难</button>
+          </div>
+          <span class="board-modal-note" id="exit-note">按单局最高积分排序 · 每档保留前 20 名</span>
+        </div>
+        <div class="board-cols" aria-hidden="true">
+          <span>名次</span><span>最高积分</span><span>行驶里程</span><span>骑行用时</span><span>能量球</span><span>天色</span><span>完成时间</span>
+        </div>
+        <ol class="board-table exit-table" id="exit-list"></ol>
+        <div class="exit-actions">
+          <button type="button" class="btn-primary exit-close-tab" id="exit-close-tab-btn">关闭页面</button>
+          <button type="button" class="btn-ghost" id="exit-menu-btn"><kbd>Esc</kbd>返回主菜单</button>
+        </div>
+        <p class="exit-tip" id="exit-tip">如果点击「关闭页面」没有自动关闭，请直接关闭浏览器标签页。本地排行仅保存在这台设备。</p>
       </div>
     </div>
   </section>
@@ -2007,18 +2402,18 @@ const pieceStart = (pi) => pieceRuns[pi].start;
   };
 
   // 路边指示牌（提前约 24 段，让骑士有足够时间读牌与减速）
-  add(pieceStart(0) + 24, 'sign_forest1', 1.72, 1300);
-  add(pieceStart(1) - 30, 'sign_cliff1', 1.72, 1300);
-  add(pieceStart(3) - 28, 'sign_curveL', -1.72, 1300);
-  add(pieceStart(4) - 30, 'sign_bridge', -1.72, 1300);
-  add(pieceStart(6) + 5, 'sign_steep', 1.72, 1300);
-  add(pieceStart(7) - 28, 'sign_curveR', 1.72, 1300);
-  add(pieceStart(8) - 28, 'sign_curveL', -1.72, 1300);
-  add(pieceStart(10) - 30, 'sign_cliff2', 1.72, 1300);
-  add(pieceStart(10) - 13, 'sign_curveL', -1.72, 1300);
-  add(pieceStart(11) - 30, 'sign_forest2', -1.72, 1300);
-  add(pieceStart(11) + 10, 'sign_curveR', 1.72, 1300);
-  add(N - 26, 'sign_forest1', 1.72, 1300);
+  add(pieceStart(0) + 24, 'sign_forest1', 2.58, 1300);
+  add(pieceStart(1) - 30, 'sign_cliff1', 2.58, 1300);
+  add(pieceStart(3) - 28, 'sign_curveL', -2.58, 1300);
+  add(pieceStart(4) - 30, 'sign_bridge', -2.58, 1300);
+  add(pieceStart(6) + 5, 'sign_steep', 2.58, 1300);
+  add(pieceStart(7) - 28, 'sign_curveR', 2.58, 1300);
+  add(pieceStart(8) - 28, 'sign_curveL', -2.58, 1300);
+  add(pieceStart(10) - 30, 'sign_cliff2', 2.58, 1300);
+  add(pieceStart(10) - 13, 'sign_curveL', -2.58, 1300);
+  add(pieceStart(11) - 30, 'sign_forest2', -2.58, 1300);
+  add(pieceStart(11) + 10, 'sign_curveR', 2.58, 1300);
+  add(N - 26, 'sign_forest1', 2.58, 1300);
 
   for (let i = 0; i < N; i++) {
     const seg = segments[i];
@@ -2027,57 +2422,57 @@ const pieceStart = (pi) => pieceRuns[pi].start;
         const r1 = hash(i * 1.37 + side * 17.3 + 1.1);
         if (r1 < 0.48) {
           const v = Math.floor(hash(i * 2.11 + side * 3.7 + 0.4) * 3);
-          const lat = side * (1.55 + hash(i * 5.3 + side * 9.1 + 2.2) * 2.9);
+          const lat = side * (2.325 + hash(i * 5.3 + side * 9.1 + 2.2) * 4.35);
           const h = 1380 + hash(i * 3.1 + side * 4.4 + 6.6) * 1080;
           add(i, 'pine' + v, lat, h, { flip: hash(i * 6.7 + side * 5.2) > 0.5 });
         }
         const r2 = hash(i * 7.7 + side * 12.9 + 5.5);
         if (r2 < 0.15) {
-          add(i, 'bush', side * (1.22 + hash(i * 9.1 + side * 2.3) * 0.42), 240 + hash(i * 2.9 + side * 8.8) * 150, { flip: r2 < 0.075 });
+          add(i, 'bush', side * (1.83 + hash(i * 9.1 + side * 2.3) * 0.63), 240 + hash(i * 2.9 + side * 8.8) * 150, { flip: r2 < 0.075 });
         }
       }
       if (i % 10 === 4) {
-        add(i, 'marker', -1.17, 250);
-        add(i, 'marker', 1.17, 250);
+        add(i, 'marker', -1.755, 250);
+        add(i, 'marker', 1.755, 250);
       }
     } else if (seg.zone === 'steep') {
       for (const side of [-1, 1]) {
         const r1 = hash(i * 2.37 + side * 13.3 + 2.9);
         if (r1 < 0.15) {
           const v = Math.floor(hash(i * 4.11 + side * 1.7 + 0.4) * 3);
-          add(i, 'pine' + v, side * (1.62 + hash(i * 6.3 + side * 4.1) * 2.4), 1020 + hash(i * 1.7 + side * 6.4) * 760, { flip: hash(i * 3.7 + side) > 0.5 });
+          add(i, 'pine' + v, side * (2.43 + hash(i * 6.3 + side * 4.1) * 3.6), 1020 + hash(i * 1.7 + side * 6.4) * 760, { flip: hash(i * 3.7 + side) > 0.5 });
         }
         const r2 = hash(i * 8.3 + side * 3.9 + 4.4);
         if (r2 < 0.22) {
-          add(i, 'rock', side * (1.36 + hash(i * 5.9 + side * 2.1) * 1.7), 250 + hash(i * 3.3 + side * 7.7) * 300, { flip: r2 < 0.11 });
+          add(i, 'rock', side * (2.04 + hash(i * 5.9 + side * 2.1) * 2.55), 250 + hash(i * 3.3 + side * 7.7) * 300, { flip: r2 < 0.11 });
         }
-        if (r2 > 0.86) add(i, 'bush', side * (1.25 + hash(i * 2.2 + side) * 0.4), 190 + hash(i * 4.8 + side) * 100, { flip: r2 > 0.93 });
+        if (r2 > 0.86) add(i, 'bush', side * (1.875 + hash(i * 2.2 + side) * 0.6), 190 + hash(i * 4.8 + side) * 100, { flip: r2 > 0.93 });
       }
       if (i % 10 === 6) {
-        add(i, 'marker', -1.17, 250);
-        add(i, 'marker', 1.17, 250);
+        add(i, 'marker', -1.755, 250);
+        add(i, 'marker', 1.755, 250);
       }
     } else if (seg.zone === 'cliff') {
       // 崖外深谷中探出的石峰
       if (i % 5 === 2) {
-        add(i, 'crag', -(2.15 + hash(i * 3.3 + 1.7) * 1.5), 560 + hash(i * 5.7 + 2.1) * 520, { flip: hash(i * 2.1 + 0.6) > 0.5 });
+        add(i, 'crag', -(3.225 + hash(i * 3.3 + 1.7) * 2.25), 560 + hash(i * 5.7 + 2.1) * 520, { flip: hash(i * 2.1 + 0.6) > 0.5 });
       }
       if (i % 7 === 5) {
-        add(i, 'crag', -(1.82 + hash(i * 4.1 + 2.2) * 0.6), 380 + hash(i * 6.3 + 1.2) * 300, { flip: hash(i * 1.9 + 0.3) > 0.5 });
+        add(i, 'crag', -(2.73 + hash(i * 4.1 + 2.2) * 0.9), 380 + hash(i * 6.3 + 1.2) * 300, { flip: hash(i * 1.9 + 0.3) > 0.5 });
       }
       const r = hash(i * 4.9 + 3.3);
       if (r < 0.17) {
-        add(i, 'rock', -(1.63 + hash(i * 6.1 + 2.2) * 1.1), 300 + hash(i * 2.7 + 8.8) * 300, { flip: r < 0.085 });
+        add(i, 'rock', -(2.445 + hash(i * 6.1 + 2.2) * 1.65), 300 + hash(i * 2.7 + 8.8) * 300, { flip: r < 0.085 });
       }
       if (r > 0.8) {
-        add(i, 'bush', -(1.34 + hash(i * 7.1 + 1.3) * 0.3), 150 + hash(i * 3.1 + 5.5) * 90, { flip: r > 0.9 });
+        add(i, 'bush', -(2.01 + hash(i * 7.1 + 1.3) * 0.45), 150 + hash(i * 3.1 + 5.5) * 90, { flip: r > 0.9 });
       }
     } else if (seg.zone === 'bridge' && seg.bridge) {
       const len = seg.bridge.len;
       const bp = seg.bridgePos;
       if (bp % 9 === 4 && bp > 4 && bp < len - 4) {
         const side = Math.floor(bp / 9) % 2 === 0 ? -1 : 1;
-        add(i, 'lamp', side * 1.10, 1220, { ax: 0.14, flip: side > 0 });
+        add(i, 'lamp', side * 1.65, 1220, { ax: 0.14, flip: side > 0 });
       }
     }
   }
@@ -4358,6 +4753,12 @@ const Sound = (() => {
       sfxTone('triangle', 659.25, null, 0.22, 0.055);
       sfxTone('triangle', 987.77, null, 0.2, 0.035, 0.07);
     },
+    vanish() {
+      // 车速不足时能量球熄灭消散：一声短促下坠的气音
+      sfxTone('sine', 720, 230, 0.26, 0.055);
+      sfxTone('triangle', 480, 180, 0.22, 0.032, 0.03);
+      sfxNoise('bandpass', 1800, 480, 0.24, 1.4, 0.05);
+    },
     gameover(reason, record) {
       const seq = [78, 76, 74, 71, 69, 66];
       seq.forEach((n, i) => sfxTone('triangle', mtof(n), null, 0.32, 0.075, 0.2 + i * 0.13));
@@ -4413,7 +4814,7 @@ const Sound = (() => {
   return {
     unlock, init, setEnabled, setBgmState, updateEngine,
     sfxClick: sfx.click, sfxCountdown: sfx.countdown, sfxEdge: sfx.edge, sfxOffroad: sfx.offroad,
-    sfxOncoming: sfx.oncoming, sfxSame: sfx.same, sfxCrash: sfx.crash, sfxPickup: sfx.pickup, sfxBoost: sfx.boost, sfxZone: sfx.zone, sfxGameOver: sfx.gameover,
+    sfxOncoming: sfx.oncoming, sfxSame: sfx.same, sfxCrash: sfx.crash, sfxPickup: sfx.pickup, sfxBoost: sfx.boost, sfxZone: sfx.zone, sfxVanish: sfx.vanish, sfxGameOver: sfx.gameover,
     getDebug, sfx,
   };
 })();
@@ -4707,19 +5108,19 @@ function drawRoadSegment(seg, p1, p2, n, P) {
 
   // 路缘警示带
   const rumble = P[alt ? 'rumbleA' : 'rumbleB'];
-  band(p1, p2, -1.055, -0.93, rumble);
-  band(p1, p2, 0.93, 1.055, rumble);
+  band(p1, p2, -1.5825, -1.395, rumble);
+  band(p1, p2, 1.395, 1.5825, rumble);
 
   // 沥青路面
-  band(p1, p2, -0.93, 0.93, P[alt ? 'roadB' : 'roadA']);
+  band(p1, p2, -1.395, 1.395, P[alt ? 'roadB' : 'roadA']);
 
   // 白色边线
-  band(p1, p2, -0.885, -0.848, P.roadEdge);
-  band(p1, p2, 0.848, 0.885, P.roadEdge);
+  band(p1, p2, -1.3275, -1.272, P.roadEdge);
+  band(p1, p2, 1.272, 1.3275, P.roadEdge);
 
   // 中央双黄线
-  band(p1, p2, -0.052, -0.02, P.roadYellow);
-  band(p1, p2, 0.02, 0.052, P.roadYellow);
+  band(p1, p2, -0.078, -0.03, P.roadYellow);
+  band(p1, p2, 0.03, 0.078, P.roadYellow);
 
   // 远方雾气
   const f = FOG_TABLE[n];
@@ -4794,8 +5195,8 @@ function drawCliffWall(seg, s1, s2, P, alpha, n) {
   const ramp = wallRamp(seg, true);
   const h1 = wallHeightAt(seg.index) * ramp[0];
   const h2 = wallHeightAt(seg.index + 1) * ramp[1];
-  const baseLat = 1.27;
-  const topLat = 1.57;
+  const baseLat = 1.905;
+  const topLat = 2.355;
 
   // 墙面上的点：f 为沿坡面向上的高度比例（lat 与高度按同一比例收拢，形成后仰/前倾的岩壁）
   const P1 = (f) => ({ x: s1.x + lerp(baseLat, topLat, f) * s1.w, y: s1.y - h1 * px1 * f });
@@ -4852,7 +5253,7 @@ function drawCliffWall(seg, s1, s2, P, alpha, n) {
 function drawGuardrail(seg, s1, s2, P, alpha, side, n) {
   const px1 = s1.scale * H / 2;
   const px2 = s2.scale * H / 2;
-  const lat = side * 1.17;
+  const lat = side * 1.755;
   const xa = s1.x + lat * s1.w;
   const xb = s2.x + lat * s2.w;
   const topH = 190;
@@ -4931,8 +5332,8 @@ function drawBridgeTower(s, P, alpha) {
   const px = s.scale * H / 2;
   const baseY = s.y;
   const topY = baseY - 2900 * px;
-  const leftX = s.x - 1.30 * s.w;
-  const rightX = s.x + 1.30 * s.w;
+  const leftX = s.x - 1.95 * s.w;
+  const rightX = s.x + 1.95 * s.w;
   const pw = Math.max(2.4, s.w * 0.085);
 
   ctx.save();
@@ -5019,7 +5420,7 @@ function drawBridgeSection(seg, s1, s2, P, alpha, n) {
   const bp = seg.bridgePos;
   const px1 = s1.scale * H / 2;
   const px2 = s2.scale * H / 2;
-  const edge = 1.115;
+  const edge = 1.6725;
 
   ctx.save();
   ctx.globalAlpha = alpha;
@@ -5075,7 +5476,7 @@ function drawBridgeSection(seg, s1, s2, P, alpha, n) {
 
   // 主缆、吊索与灯串
   for (const side of [-1, 1]) {
-    const clat = side * 1.25;
+    const clat = side * 1.875;
     const xa = s1.x + clat * s1.w;
     const xb = s2.x + clat * s2.w;
     const hc1 = cableHeightAt(b, bp);
@@ -5494,9 +5895,13 @@ function drawBoxItem(box, s, P) {
   }
   ctx.restore();
 
-  /* ---- 4. 悬浮 +100 标签（带向下指尖与能量菱形） ---- */
+  /* ---- 4. 悬浮得分标签（带向下指尖与能量菱形）----
+   * 显示按当前车速撞击可得的分数（速度越高分越高）；车速不足 60 km/h 时标签变暗并提示需 ≥ 60 km/h */
   if (pxD > 20 && fade > 0.08) {
     const fs = clamp(pxD * 0.16, 11, 22);
+    const playingNow = state.screen === 'playing' || state.screen === 'countdown';
+    const speedOk = !playingNow || state.speed >= ORB_MIN_SPEED;
+    const labelText = '+' + orbRewardFor(playingNow ? state.speed : ORB_MIN_SPEED);
     const tw = fs * 3.25 + fs * 0.7;
     const th = fs * 1.6;
     const ly = orbCy - pxD * 0.52 - th * 0.95;
@@ -5515,14 +5920,14 @@ function drawBoxItem(box, s, P) {
     ctx.fillStyle = 'rgba(8,24,34,.86)';
     rrect(ctx, lx - tw / 2, ly - th / 2, tw, th, th / 2);
     ctx.fill();
-    ctx.strokeStyle = 'rgba(140,236,255,.82)';
+    ctx.strokeStyle = speedOk ? 'rgba(140,236,255,.82)' : 'rgba(255,170,90,.85)';
     ctx.lineWidth = Math.max(1, fs * 0.085);
     rrect(ctx, lx - tw / 2, ly - th / 2, tw, th, th / 2);
     ctx.stroke();
     // 能量菱形图标
     const dx = lx - tw / 2 + fs * 0.72;
     const dr = fs * 0.32;
-    ctx.fillStyle = '#74E4FF';
+    ctx.fillStyle = speedOk ? '#74E4FF' : '#FFB45E';
     ctx.beginPath();
     ctx.moveTo(dx, ly - dr); ctx.lineTo(dx + dr * 0.78, ly); ctx.lineTo(dx, ly + dr); ctx.lineTo(dx - dr * 0.78, ly);
     ctx.closePath();
@@ -5532,12 +5937,23 @@ function drawBoxItem(box, s, P) {
     ctx.moveTo(dx, ly - dr * 0.55); ctx.lineTo(dx + dr * 0.3, ly - dr * 0.05); ctx.lineTo(dx, ly + dr * 0.15); ctx.lineTo(dx - dr * 0.3, ly - dr * 0.05);
     ctx.closePath();
     ctx.fill();
-    // +100 文本
-    ctx.fillStyle = '#EDFDFF';
+    // 分值文本（随车速实时变化）
+    ctx.fillStyle = speedOk ? '#EDFDFF' : 'rgba(237,253,255,.42)';
     ctx.font = `800 ${fs}px "Bahnschrift", "DIN Alternate", "Arial Narrow", sans-serif`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText('+100', lx + fs * 0.28, ly + fs * 0.06);
+    ctx.fillText(labelText, lx + fs * 0.28, ly + fs * 0.06);
+    // 车速不足提示（标签上方小字）
+    if (!speedOk) {
+      const hint = '车速 ≥ 60 km/h 才能撞击';
+      ctx.font = `700 ${Math.max(10, fs * 0.62)}px "Microsoft YaHei", "PingFang SC", sans-serif`;
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = 'rgba(8,20,26,.8)';
+      ctx.strokeText(hint, lx, ly - th * 0.5 - fs * 0.8);
+      ctx.fillStyle = '#FFC46B';
+      ctx.fillText(hint, lx, ly - th * 0.5 - fs * 0.8);
+    }
     ctx.restore();
   }
 }
@@ -5597,8 +6013,15 @@ function drawRoadItems(P, posMod) {
     items.push({ kind: 'box', rel, ref: box });
   }
   items.sort((a, b) => b.rel - a.rel);
+  const dbg = (window.__cangling && window.__cangling.traceRoad) ? (window.__cangling.lastRoadItems = []) : null;
   for (const it of items) {
     const s = sampleAtRel(it.rel);
+    if (dbg) {
+      const id = it.kind === 'car' ? cars.indexOf(it.ref) : it.kind === 'same' ? sameCars.indexOf(it.ref) : boxes.indexOf(it.ref);
+      dbg.push(s
+        ? { kind: it.kind, id, rel: it.rel, x: s.x + it.ref.lane * s.w, y: s.y, w: s.w, n: s.n, pos: posMod, px: state.playerX }
+        : { kind: it.kind, id, rel: it.rel, s: null, pos: posMod });
+    }
     if (!s) continue;
     if (it.kind === 'car') drawCarItem(it.ref, s, P);
     else if (it.kind === 'same') drawSameCarItem(it.ref, s, P);
@@ -5655,19 +6078,24 @@ function renderWorld(P) {
   samples.fill(null);
   drawn.fill(false);
 
-  const baseSeg = segments[baseIdx];
-  let x = 0;
-  let dx = baseSeg.curve * basePercent;
+  // 道路横向偏移采用连续积分：相机所在的 base 段只计入前方剩余长度 (1 - basePercent)。
+  // 旧写法在每次跨过段边界时会把整条前方道路横向拽动 (2n-1)·curve，造成路面与车辆一闪一闪地抖动。
+  let x = 0;  // 当前段近端处的道路横向偏移
+  let dx = 0; // 当前累计斜率（每前进一整段所增加的偏移）
   let maxy = H + 1;
 
   for (let n = 0; n < DRAW_DIST; n++) {
     const seg = segments[(baseIdx + n) % TOTAL_SEGS];
     const z1 = (n - basePercent) * SEG_LEN;
     const z2 = z1 + SEG_LEN;
+    const d = n === 0 ? 1 - basePercent : 1;
+    const c = seg.curve;
+    const xEnd = x + dx * d + 0.5 * c * d * d;
+    const dxEnd = dx + c * d;
     const p1 = projectBoundary(z1, seg.y1, x, camY);
-    const p2 = projectBoundary(z2, seg.y2, x + dx, camY);
-    x += dx;
-    dx += seg.curve;
+    const p2 = projectBoundary(z2, seg.y2, xEnd, camY);
+    x = xEnd;
+    dx = dxEnd;
     samples[n] = p1;
     samples[n + 1] = p2;
     if (!p1.valid || !p2.valid) continue;
@@ -5676,6 +6104,17 @@ function renderWorld(P) {
     drawRoadSegment(seg, p1, p2, n, P);
     maxy = p2.y;
     drawn[n] = true;
+  }
+  if (window.__cangling && window.__cangling.traceRoad) {
+    window.__cangling.lastSamples = {
+      pos: posMod,
+      baseIdx,
+      basePercent,
+      xs: samples.slice(0, 26).map((s) => (s && s.valid ? +s.x.toFixed(2) : null)),
+      ys: samples.slice(0, 26).map((s) => (s && s.valid ? +s.y.toFixed(2) : null)),
+      zs: samples.slice(0, 26).map((s) => (s && s.valid ? +s.z.toFixed(1) : null)),
+      drawn: drawn.slice(0, 60).map(Boolean),
+    };
   }
 
   drawDecor(P, baseIdx);
@@ -5723,10 +6162,12 @@ function drawBike(P) {
   ctx.translate(bx, by);
   ctx.rotate(lean);
   const tailY = (427 - BIKE_GROUND) * k;
+  const brakeLit = state.braking && state.screen === 'playing';
 
-  // 尾灯光晕
-  const glow = ctx.createRadialGradient(0, tailY, 2, 0, tailY, 138 * k);
-  const gA = clamp(0.18 + nm * 0.38 + (state.braking && state.screen === 'playing' ? 0.22 : 0), 0, 0.85);
+  // 尾灯光晕（刹车时明显增强、光晕扩大）
+  const glowR = (brakeLit ? 176 : 138) * k;
+  const glow = ctx.createRadialGradient(0, tailY, 2, 0, tailY, glowR);
+  const gA = clamp(0.18 + nm * 0.38 + (brakeLit ? 0.36 : 0), 0, 0.92);
   glow.addColorStop(0, `rgba(255,96,64,${gA})`);
   glow.addColorStop(0.35, `rgba(255,72,46,${gA * 0.36})`);
   glow.addColorStop(1, 'rgba(255,72,46,0)');
@@ -5734,7 +6175,7 @@ function drawBike(P) {
   ctx.globalCompositeOperation = 'lighter';
   ctx.fillStyle = glow;
   ctx.beginPath();
-  ctx.arc(0, tailY, 138 * k, 0, TAU);
+  ctx.arc(0, tailY, glowR, 0, TAU);
   ctx.fill();
   ctx.restore();
 
@@ -5752,14 +6193,84 @@ function drawBike(P) {
   // 尾灯核心高光
   ctx.save();
   ctx.globalCompositeOperation = 'lighter';
-  const g2 = ctx.createRadialGradient(0, tailY, 1, 0, tailY, 62 * k);
-  g2.addColorStop(0, `rgba(255,130,90,${0.22 + nm * 0.34})`);
+  const g2 = ctx.createRadialGradient(0, tailY, 1, 0, tailY, (brakeLit ? 78 : 62) * k);
+  g2.addColorStop(0, `rgba(255,130,90,${0.22 + nm * 0.34 + (brakeLit ? 0.3 : 0)})`);
   g2.addColorStop(1, 'rgba(255,80,50,0)');
   ctx.fillStyle = g2;
   ctx.beginPath();
-  ctx.arc(0, tailY, 62 * k, 0, TAU);
+  ctx.arc(0, tailY, (brakeLit ? 78 : 62) * k, 0, TAU);
   ctx.fill();
   ctx.restore();
+
+  // 刹车灯：按下 ↓ 减速时整条尾灯明显点亮，并叠加高亮灯芯与红色光晕
+  if (brakeLit) {
+    const lampTop = (416 - BIKE_GROUND) * k;
+    const lampW = 56 * k;
+    const lampH = 27 * k;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    const bg = ctx.createRadialGradient(0, tailY, 1, 0, tailY, 118 * k);
+    bg.addColorStop(0, 'rgba(255, 122, 86, .96)');
+    bg.addColorStop(0.34, 'rgba(255, 70, 46, .58)');
+    bg.addColorStop(1, 'rgba(255, 60, 40, 0)');
+    ctx.fillStyle = bg;
+    ctx.beginPath();
+    ctx.arc(0, tailY, 118 * k, 0, TAU);
+    ctx.fill();
+    // 点亮整条红色尾灯
+    ctx.fillStyle = 'rgba(255, 78, 50, .78)';
+    rrect(ctx, -28 * k, lampTop, lampW, lampH, 8 * k);
+    ctx.fill();
+    // 高亮灯芯条
+    ctx.fillStyle = 'rgba(255, 220, 196, .92)';
+    rrect(ctx, -21 * k, lampTop + 9 * k, 42 * k, 7.5 * k, 3.8 * k);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // 转向灯：按 ← / → 时对应一侧的尾灯闪烁（亮 / 暗交替，带琥珀色光晕与灯体）
+  if (state.turnSide !== 0 && state.screen === 'playing') {
+    const side = state.turnSide;
+    const ph = mod((t - state.turnStart) * 2.7, 1);
+    const on = ph < 0.56;
+    const lx = side * 21 * k;
+    const ly = (429 - BIKE_GROUND) * k;
+    const lampTop = (416 - BIKE_GROUND) * k;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    const gr = (on ? 76 : 38) * k;
+    const tg = ctx.createRadialGradient(lx, ly, 1, lx, ly, gr);
+    const ta = on ? 0.95 : 0.2;
+    tg.addColorStop(0, `rgba(255, 194, 66, ${ta})`);
+    tg.addColorStop(0.4, `rgba(255, 140, 36, ${ta * 0.42})`);
+    tg.addColorStop(1, 'rgba(255, 120, 30, 0)');
+    ctx.fillStyle = tg;
+    ctx.beginPath();
+    ctx.arc(lx, ly, gr, 0, TAU);
+    ctx.fill();
+    if (on) {
+      // 当前闪亮时，把对应一侧的半条尾灯也染成琥珀色
+      ctx.fillStyle = 'rgba(255, 168, 52, .66)';
+      rrect(ctx, side < 0 ? -28 * k : 0, lampTop, 28 * k, 27 * k, 8 * k);
+      ctx.fill();
+    }
+    ctx.restore();
+    // 转向灯灯体
+    ctx.save();
+    ctx.fillStyle = on ? '#FFD35A' : 'rgba(255, 176, 80, .34)';
+    rrect(ctx, lx - 7 * k, ly - 10 * k, 14 * k, 20 * k, 5 * k);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(90, 40, 10, .5)';
+    ctx.lineWidth = Math.max(0.8, 1.4 * k);
+    rrect(ctx, lx - 7 * k, ly - 10 * k, 14 * k, 20 * k, 5 * k);
+    ctx.stroke();
+    if (on) {
+      ctx.fillStyle = 'rgba(255, 252, 228, .92)';
+      rrect(ctx, lx - 3.6 * k, ly - 5.5 * k, 7.2 * k, 8 * k, 3.2 * k);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
 
   // 氮气尾焰：从排气口向后下方喷出蓝白火舌与橙色火尾
   if (state.boosting && state.screen === 'playing') {
@@ -5811,6 +6322,57 @@ function drawBike(P) {
       ctx.fill();
     }
     ctx.restore();
+  } else if (state.throttle > 0 && state.screen === 'playing') {
+    // 加速尾焰：按住 ↑ 加速时，两侧排气口喷出橙黄外焰 + 蓝白高热内焰，营造真实的加速推背感
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    for (const side of [-1, 1]) {
+      const ex = side * 67 * k;
+      const ey = (577 - BIKE_GROUND) * k;
+      const f = 0.62 + 0.38 * Math.sin(t * 39 + side * 2.1);
+      const flick = 0.86 + 0.14 * Math.sin(t * 61 + side * 1.3);
+      const len = (48 + 30 * f) * k * flick;
+      const ang = side * 0.2;
+      const dx = Math.sin(ang), dy = Math.cos(ang);
+      const nx = -dy, ny = dx; // 法线
+      const w0 = 10 * k, w1 = 1.8 * k;
+      const bx = ex, byy = ey + 6 * k;
+      // 外焰（橙红）
+      let fg = ctx.createLinearGradient(bx, byy, bx + dx * len, byy + dy * len);
+      fg.addColorStop(0, 'rgba(255,214,120,.95)');
+      fg.addColorStop(0.45, 'rgba(255,136,52,.78)');
+      fg.addColorStop(1, 'rgba(255,84,36,0)');
+      ctx.fillStyle = fg;
+      ctx.beginPath();
+      ctx.moveTo(bx + nx * w0, byy + ny * w0);
+      ctx.quadraticCurveTo(bx + dx * len * 0.55 + nx * w0 * 0.9, byy + dy * len * 0.55 + ny * w0 * 0.9, bx + dx * len, byy + dy * len);
+      ctx.quadraticCurveTo(bx + dx * len * 0.55 - nx * w0 * 0.9, byy + dy * len * 0.55 - ny * w0 * 0.9, bx - nx * w0, byy - ny * w0);
+      ctx.closePath();
+      ctx.fill();
+      // 内焰（蓝白高热核心）
+      const len2 = len * 0.56;
+      fg = ctx.createLinearGradient(bx, byy, bx + dx * len2, byy + dy * len2);
+      fg.addColorStop(0, 'rgba(232,248,255,.95)');
+      fg.addColorStop(0.5, 'rgba(136,206,255,.75)');
+      fg.addColorStop(1, 'rgba(96,170,255,0)');
+      ctx.fillStyle = fg;
+      ctx.beginPath();
+      ctx.moveTo(bx + nx * w0 * 0.5, byy + ny * w0 * 0.5);
+      ctx.quadraticCurveTo(bx + dx * len2 * 0.55 + nx * w1, byy + dy * len2 * 0.55 + ny * w1 * 0.5, bx + dx * len2, byy + dy * len2);
+      ctx.quadraticCurveTo(bx + dx * len2 * 0.55 - nx * w1, byy + dy * len2 * 0.55 - ny * w1 * 0.5, bx - nx * w0 * 0.5, byy - ny * w0 * 0.5);
+      ctx.closePath();
+      ctx.fill();
+      // 排气口热核光晕
+      const core = ctx.createRadialGradient(bx, byy, 0, bx, byy, 20 * k);
+      core.addColorStop(0, 'rgba(255,236,180,.8)');
+      core.addColorStop(0.45, 'rgba(255,160,80,.35)');
+      core.addColorStop(1, 'rgba(255,120,60,0)');
+      ctx.fillStyle = core;
+      ctx.beginPath();
+      ctx.arc(bx, byy, 20 * k, 0, TAU);
+      ctx.fill();
+    }
+    ctx.restore();
   }
   ctx.restore();
 }
@@ -5856,7 +6418,8 @@ function drawFloatTexts() {
     if (a <= 0.01) continue;
     const y = ft.y - prog * 84;
     const sc = prog < 0.14 ? lerp(1.4, 1, prog / 0.14) : 1;
-    const txt = (ft.delta > 0 ? '+' : '−') + Math.abs(ft.delta);
+    const hasNum = ft.delta != null;
+    const txt = hasNum ? (ft.delta > 0 ? '+' : '−') + Math.abs(ft.delta) : '';
     ctx.save();
     ctx.globalAlpha = a;
     ctx.translate(ft.x, y);
@@ -5864,17 +6427,27 @@ function drawFloatTexts() {
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.lineJoin = 'round';
-    ctx.font = '800 42px "Bahnschrift", "DIN Alternate", "Arial Narrow", sans-serif';
-    ctx.lineWidth = 7;
-    ctx.strokeStyle = 'rgba(6,16,15,.6)';
-    ctx.strokeText(txt, 0, 0);
-    ctx.fillStyle = ft.tone === 'pos' ? '#FFD166' : '#FF8F6B';
-    ctx.fillText(txt, 0, 0);
-    ctx.font = '700 14px "Microsoft YaHei", "PingFang SC", sans-serif';
-    ctx.lineWidth = 4.5;
-    ctx.strokeText(ft.label, 0, 34);
-    ctx.fillStyle = '#F8F1DF';
-    ctx.fillText(ft.label, 0, 34);
+    if (hasNum) {
+      ctx.font = '800 42px "Bahnschrift", "DIN Alternate", "Arial Narrow", sans-serif';
+      ctx.lineWidth = 7;
+      ctx.strokeStyle = 'rgba(6,16,15,.6)';
+      ctx.strokeText(txt, 0, 0);
+      ctx.fillStyle = ft.tone === 'pos' ? '#FFD166' : '#FF8F6B';
+      ctx.fillText(txt, 0, 0);
+      ctx.font = '700 14px "Microsoft YaHei", "PingFang SC", sans-serif';
+      ctx.lineWidth = 4.5;
+      ctx.strokeText(ft.label, 0, 34);
+      ctx.fillStyle = '#F8F1DF';
+      ctx.fillText(ft.label, 0, 34);
+    } else {
+      // 纯提示飘字：不放分值，只显示一行更醒目的提示
+      ctx.font = '800 20px "Microsoft YaHei", "PingFang SC", sans-serif';
+      ctx.lineWidth = 5.5;
+      ctx.strokeStyle = 'rgba(6,16,15,.72)';
+      ctx.strokeText(ft.label, 0, 0);
+      ctx.fillStyle = ft.tone === 'pos' ? '#FFD166' : '#FF9A78';
+      ctx.fillText(ft.label, 0, 0);
+    }
     ctx.restore();
   }
 }
@@ -6007,7 +6580,7 @@ const state = {
   prevScreen: 'playing',
   difficulty: settings.difficulty,
   position: 0,
-  playerX: 0.48,
+  playerX: 0.72,
   speed: 52,
   throttle: 0,
   braking: false,
@@ -6017,11 +6590,16 @@ const state = {
   boost: 100,
   lean: 0,
   steerVis: 0,
+  turnSide: 0,
+  turnTimer: 0,
+  turnStart: 0,
   shake: 0,
   crashWobble: 0,
   energyFlash: 0,
   dangerFlash: 0,
   oncomingArmed: true,
+  oncomingTime: 0,
+  offroadTime: 0,
   orbClock: 0,
   pan: 0,
   timeAbs: 0,
@@ -6052,6 +6630,12 @@ const state = {
 };
 
 const keys = { ArrowLeft: false, ArrowRight: false, ArrowUp: false, ArrowDown: false, Space: false };
+
+// 对向车道滞留上限：连续在对向车道骑行超过 5 秒（游戏时间）直接结束本局
+const ONCOMING_LIMIT_SEC = 5;
+const ONCOMING_X = -0.09; // 车头越过双黄线进入对向车道的横向阈值（与驶入对向车道扣分一致）
+// 离开道路（道路外部）上限：连续在路外 10 秒仍未回到路面 / 本侧车道，同样强制结束本局
+const OFFROAD_LIMIT_SEC = 10;
 
 const PENALTY = {
   edge: { delta: -10, label: '撞到路缘', cd: 0.95, shake: 7 },
@@ -6084,6 +6668,10 @@ const els = {
   feed: $('#event-feed'),
   zoneChipName: $('#zone-chip-name'),
   zoneChipSlope: $('#zone-chip-slope'),
+  wrongwayWarn: $('#wrongway-warn'),
+  wrongwayBadge: $('#wrongway-badge'),
+  wrongwayText: $('#wrongway-text'),
+  wrongwayLeft: $('#wrongway-left'),
   speed: $('#speed-value'),
   speedArc: $('#speed-arc'),
   boostArc: $('#boost-arc'),
@@ -6162,7 +6750,7 @@ function initTraffic() {
       z: mod(state.position + ahead * SEG_LEN, TRACK_LEN),
       speed: lerp(d.trafficSpd[0], d.trafficSpd[1], Math.random()),
       type,
-      lane: -0.47,
+      lane: -0.705,
       halfW: CAR_TYPES[type].halfW,
     });
   }
@@ -6185,18 +6773,25 @@ function initTraffic() {
       z: mod(state.position + seg * SEG_LEN, TRACK_LEN),
       speed: lerp(def.speed[0], def.speed[1], Math.random()),
       type,
-      lane: 0.37 + Math.random() * 0.07,
+      lane: 0.555 + Math.random() * 0.105,
       halfW: def.halfW,
     });
   }
 }
 
 // 能量球只出现在本侧（右侧）车道，绝不进入对向车道；横向在右车道内略有变化
-const ORB_LANE_MIN = 0.30;
-const ORB_LANE_MAX = 0.58;
+const ORB_LANE_MIN = 0.45;
+const ORB_LANE_MAX = 0.87;
 const ORB_MAX_PER_MIN = 2; // 任意 1 分钟内最多出现 2 颗能量球
 const ORB_MIN_GAP = 25;    // 最小间隔 25 秒，配合 60 秒窗口让出现节奏均匀（约 2 颗/分钟）
+const ORB_MIN_SPEED = 60;  // 车速低于 60 km/h 时撞不到能量球，能量球会直接消散
+const ORB_BASE_SCORE = 100; // 60 km/h 撞击时的基础分；速度每高 1 km/h 再加 1 分
 const orbLog = [];         // 最近一次“出现”的时间记录（秒，基于 state.orbClock）
+
+// 撞击能量球时的得分：速度越高得分越高（60 km/h 起 +100，每快 1 km/h 多 +1 分）
+function orbRewardFor(speed) {
+  return ORB_BASE_SCORE + Math.max(0, Math.round(speed - ORB_MIN_SPEED));
+}
 
 function orbLane() {
   return rand(ORB_LANE_MIN, ORB_LANE_MAX);
@@ -6234,7 +6829,7 @@ function resolveBoxConflict(box, list) {
 }
 
 function makeOrb(serial, active) {
-  return { z: 0, lane: 0.47, seed: Math.random() * TAU, serial, active: !!active };
+  return { z: 0, lane: 0.705, seed: Math.random() * TAU, serial, active: !!active };
 }
 
 // 新能量球从视野尽头（雾中）驶入，并记录一次“出现”
@@ -6254,13 +6849,13 @@ function initBoxes() {
   orbLog.length = 0;
   // 开局只放出 1 颗（第 22 段、本侧车道中央）；后续能量球按“每分钟最多 2 颗”的节奏从远方出现
   const first = makeOrb(0, true);
-  first.lane = 0.47;
+  first.lane = 0.705;
   first.z = mod(state.position + 22 * SEG_LEN, TRACK_LEN);
   boxes.push(first);
   orbLog.push(orbNow());
   const second = makeOrb(1, false);
   second.z = mod(state.position + 420 * SEG_LEN, TRACK_LEN);
-  second.lane = 0.42;
+  second.lane = 0.63;
   boxes.push(second);
 }
 
@@ -6318,7 +6913,7 @@ function moveTraffic(dt) {
     if (rel > TRACK_LEN - 4500) {
       const ahead = (DRAW_DIST + 12 + Math.random() * 55) * SEG_LEN;
       v.z = mod(state.position + ahead, TRACK_LEN);
-      v.lane = 0.37 + Math.random() * 0.07;
+      v.lane = 0.555 + Math.random() * 0.105;
       for (let tries = 0; tries < 4; tries++) {
         let clash = false;
         for (const o of sameCars) {
@@ -6390,6 +6985,19 @@ function addFloat(delta, label, tone) {
     y: H * 0.63 - (recent % 3) * 56,
     life: 1.3,
     max: 1.3,
+  });
+  if (floatTexts.length > 6) floatTexts.shift();
+}
+
+// 纯提示飘字（不带分值）：例如“车速不足 60 km/h · 能量球消散”
+function addNotice(label) {
+  const recent = floatTexts.filter((f) => (f.max - f.life) < 0.38).length;
+  floatTexts.push({
+    delta: null, label, tone: 'neg',
+    x: W / 2,
+    y: H * 0.58 - (recent % 3) * 46,
+    life: 1.4,
+    max: 1.4,
   });
   if (floatTexts.length > 6) floatTexts.shift();
 }
@@ -6489,6 +7097,29 @@ function burstSparks(kind) {
         color: i % 2 ? 'boost' : 'spark', shape: 'circle', alpha: 0.9, grav: -40, drag: 0.6,
       });
     }
+  } else if (kind === 'vanish') {
+    // 车速不足 60 km/h：能量球熄灭消散 —— 一圈淡青扩散环 + 向上飘散的冷色碎光
+    const ey = bm.baseY - bm.h * 0.45;
+    spawnParticle({ x: bx, y: ey, vx: 0, vy: -20, life: 0.42, max: 0.42, size: 3.5, color: 'tealFX', shape: 'ring', grow: Math.max(W, H) * 0.075, alpha: 0.6 });
+    const cols = ['boost', 'roadEdge', 'tealFX', 'smoke'];
+    for (let i = 0; i < 22; i++) {
+      const a = rand(0, TAU);
+      const sp = rand(30, 130);
+      spawnParticle({
+        x: bx + Math.cos(a) * rand(4, 22), y: ey + Math.sin(a) * rand(4, 22),
+        vx: Math.cos(a) * sp * 0.6 + rand(-20, 20), vy: -rand(40, 170) + Math.sin(a) * sp * 0.3,
+        life: rand(0.45, 0.95), max: 0.95, size: rand(2, 5),
+        color: cols[i % cols.length], shape: 'circle', alpha: 0.8, grav: -70, drag: 1.1,
+      });
+    }
+    for (let i = 0; i < 5; i++) {
+      spawnParticle({
+        x: bx + rand(-22, 22), y: ey + rand(-14, 14),
+        vx: rand(-25, 25), vy: -rand(30, 80),
+        life: rand(0.5, 0.85), max: 0.85, size: rand(10, 17),
+        color: 'smoke', shape: 'circle', alpha: 0.35, grav: -30, drag: 1.5,
+      });
+    }
   } else if (kind === 'boost') {
     for (let i = 0; i < 12; i++) {
       const side = i % 2 ? -1 : 1;
@@ -6564,16 +7195,27 @@ function applyPenalty(kind) {
 
 function collectBox(box) {
   if (state.screen !== 'playing') return;
-  state.score += 100;
+  // 撞击时的速度越高，得分越高（60 km/h 起 +100，每快 1 km/h 多 +1 分）
+  const reward = orbRewardFor(state.speed);
+  state.score += reward;
   if (state.score > state.peak) state.peak = state.score;
   state.counts.box += 1;
   state.shake = Math.max(state.shake, 4.5);
   state.energyFlash = 0.85;
   Sound.sfxPickup();
   burstSparks('energy');
-  addFeed(100, '撞击能量球', 'pos');
-  addFloat(100, '撞击能量球', 'pos');
+  addFeed(reward, '撞击能量球', 'pos');
+  addFloat(reward, '撞击能量球', 'pos');
   flashScoreHud('up');
+  retireOrb(box);
+}
+
+// 车速低于 60 km/h 时碰到能量球：无法撞击，能量球直接消散（不加分，也不回血）
+function vanishOrb(box) {
+  if (state.screen !== 'playing' || !box || !box.active) return;
+  burstSparks('vanish');
+  addNotice('车速不足 60 km/h · 能量球消散');
+  Sound.sfxVanish();
   retireOrb(box);
 }
 
@@ -6638,7 +7280,11 @@ function renderBoard(el, highlightId, difficulty) {
 /* ---------------- 结算 / 暂停界面 ---------------- */
 function renderGameOver() {
   const d = getDiff();
-  els.overKicker.textContent = '积分耗尽 · 行程结束';
+  els.overKicker.textContent = state.finishReason === 'wrongway'
+    ? '对向车道滞留 5 秒 · 强制收车'
+    : state.finishReason === 'offroad_timeout'
+      ? '离开道路 10 秒未返回 · 强制收车'
+      : '积分耗尽 · 行程结束';
   els.overPeak.textContent = String(state.peak);
   els.overFinal.textContent = String(state.score);
   els.overDiff.textContent = d.name;
@@ -6720,7 +7366,7 @@ function enterMenu() {
   state.prevScreen = 'playing';
   state.difficulty = settings.difficulty;
   state.position = 0;
-  state.playerX = 0.48;
+  state.playerX = 0.72;
   state.speed = 52;
   state.throttle = 0;
   state.braking = false;
@@ -6730,11 +7376,16 @@ function enterMenu() {
   state.boost = 100;
   state.lean = 0;
   state.steerVis = 0;
+  state.turnSide = 0;
+  state.turnTimer = 0;
+  state.turnStart = 0;
   state.shake = 0;
   state.crashWobble = 0;
   state.energyFlash = 0;
   state.dangerFlash = 0;
   state.oncomingArmed = true;
+  state.oncomingTime = 0;
+  state.offroadTime = 0;
   state.orbClock = 0;
   state.pan = 0;
   state.runTime = 0;
@@ -6770,6 +7421,9 @@ function enterMenu() {
 
 function startGame() {
   if (!SPRITE_DAY) return;
+  closeShareModal(true);
+  closeBoardModal(true);
+  closeExitScreen(true);
   Sound.unlock();
   clearKeys();
   particles.length = 0;
@@ -6777,7 +7431,7 @@ function startGame() {
   state.difficulty = settings.difficulty;
   state.prevScreen = 'playing';
   state.position = 0;
-  state.playerX = 0.48;
+  state.playerX = 0.72;
   state.speed = 0;
   state.throttle = 0;
   state.braking = false;
@@ -6787,11 +7441,16 @@ function startGame() {
   state.boost = 100;
   state.lean = 0;
   state.steerVis = 0;
+  state.turnSide = 0;
+  state.turnTimer = 0;
+  state.turnStart = 0;
   state.shake = 0;
   state.crashWobble = 0;
   state.energyFlash = 0;
   state.dangerFlash = 0;
   state.oncomingArmed = true;
+  state.oncomingTime = 0;
+  state.offroadTime = 0;
   state.orbClock = 0;
   state.pan = 0;
   state.runTime = 0;
@@ -6862,6 +7521,9 @@ function resumeGame() {
 }
 
 function backToMenu() {
+  closeShareModal(true);
+  closeBoardModal(true);
+  closeExitScreen(true);
   Sound.unlock();
   enterMenu();
   refreshSettingsUI();
@@ -6892,7 +7554,7 @@ function updateAttract(dt) {
   state.boosting = false;
   state.offroad = false;
   state.boost = 100;
-  state.playerX = 0.48 + Math.sin(state.timeAbs * 0.17) * 0.05;
+  state.playerX = 0.72 + Math.sin(state.timeAbs * 0.17) * 0.075;
   const pSeg = playerSegment();
   state.pan += pSeg.curve * 0.5 * 0.55 * dt;
   state.position = mod(state.position + state.speed * SPEED_UNITS * dt, TRACK_LEN);
@@ -6913,7 +7575,7 @@ function updateAttract(dt) {
 /* ---------------- 更新：倒计时 ---------------- */
 function showCountdownStep(step) {
   const txt = step === 0 ? '3' : step === 1 ? '2' : step === 2 ? '1' : '出发!';
-  const subs = ['握紧车把 · 准备出发', '看准前方 · 避让同向慢车', '能量球 +100 · 对向车道 −20', '云在轮下 · 路在崖边'];
+  const subs = ['握紧车把 · 准备出发', '看准前方 · 避让同向慢车', '能量球需 ≥60 km/h · 速度越快分越高', '云在轮下 · 路在崖边'];
   els.countdownText.textContent = txt;
   els.countdownText.classList.toggle('go', step === 3);
   els.countdownSub.textContent = subs[step];
@@ -6971,14 +7633,25 @@ function updatePlaying(dt) {
   // 转向 + 弯道离心力
   const steerInput = (right ? 1 : 0) - (left ? 1 : 0);
   state.steerVis += (steerInput - state.steerVis) * Math.min(1, dt * 10);
-  const wasOff = Math.abs(state.playerX) >= 1.10;
+  // 转向灯：按 ← / → 时对应一侧的尾灯闪烁；松开后仍补完一次完整闪烁，轻点一下也能看见
+  if (steerInput !== 0) {
+    if (state.turnSide !== steerInput) {
+      state.turnSide = steerInput;
+      state.turnStart = state.timeAbs;
+    }
+    state.turnTimer = Math.max(state.turnTimer, 0.42);
+  } else if (state.turnTimer > 0) {
+    state.turnTimer = Math.max(0, state.turnTimer - dt);
+    if (state.turnTimer <= 0) state.turnSide = 0;
+  }
+  const wasOff = Math.abs(state.playerX) >= 1.65;
   const prevAbs = Math.abs(state.playerX);
   state.playerX += steerInput * d.steer * (wasOff ? 0.86 : 1) * dt;
   const speedRatio = state.speed / d.maxSpeed;
   state.playerX -= curve * Math.max(0.3, speedRatio) * d.centrifugal * dt;
-  state.playerX = clamp(state.playerX, -1.55, 1.55);
+  state.playerX = clamp(state.playerX, -2.325, 2.325);
 
-  const off = Math.abs(state.playerX) >= 1.10;
+  const off = Math.abs(state.playerX) >= 1.65;
   state.offroad = off;
 
   // 速度：↑ 加速，↓ 减速，空格氮气冲刺，松开回到巡航
@@ -7018,20 +7691,44 @@ function updatePlaying(dt) {
   updateOrbSpawns();
 
   // 驶入对向车道 −20：压过双黄线进入左侧对向车道时触发一次，回到本侧车道后才会重新触发
-  if (state.playerX > 0.06) state.oncomingArmed = true;
-  if (state.playerX < -0.06 && state.oncomingArmed) {
+  if (state.playerX > -ONCOMING_X) state.oncomingArmed = true;
+  if (state.playerX < ONCOMING_X && state.oncomingArmed) {
     state.oncomingArmed = false;
     applyPenalty('oncoming');
     if (state.screen !== 'playing') return;
   }
 
+  // 对向车道滞留计时：连续滞留 5 秒（游戏时间）仍未驶回本侧车道，强制结束本局
+  if (state.playerX < ONCOMING_X) {
+    state.oncomingTime += dt;
+    if (state.oncomingTime >= ONCOMING_LIMIT_SEC) {
+      state.oncomingTime = ONCOMING_LIMIT_SEC;
+      endRun('wrongway');
+      return;
+    }
+  } else {
+    state.oncomingTime = 0;
+  }
+
+  // 道路外部滞留计时：驶出路面（|playerX| ≥ 1.65）后连续 10 秒未回到本侧车道，同样强制结束本局
+  if (Math.abs(state.playerX) >= 1.65) {
+    state.offroadTime += dt;
+    if (state.offroadTime >= OFFROAD_LIMIT_SEC) {
+      state.offroadTime = OFFROAD_LIMIT_SEC;
+      endRun('offroad_timeout');
+      return;
+    }
+  } else {
+    state.offroadTime = 0;
+  }
+
   // 撞路缘 −10（仅在从路面压向路缘、向外蹭上时触发；从路外驶回不再重复扣分）/ 离开道路 −20
   const ax = Math.abs(state.playerX);
-  if (ax >= 0.92 && ax < 1.10 && ax > prevAbs + 0.0002 && state.edgeCd <= 0) {
+  if (ax >= 1.38 && ax < 1.65 && ax > prevAbs + 0.0002 && state.edgeCd <= 0) {
     applyPenalty('edge');
     if (state.screen !== 'playing') return;
   }
-  if (ax >= 1.10 && state.offroadCd <= 0) {
+  if (ax >= 1.65 && state.offroadCd <= 0) {
     applyPenalty('offroad');
     if (state.screen !== 'playing') return;
   }
@@ -7067,13 +7764,14 @@ function updatePlaying(dt) {
     }
   }
 
-  // 撞上能量球 +100
+  // 撞上能量球：车速 ≥ 60 km/h 才能撞击，速度越高得分越高；低于 60 km/h 时能量球直接消散
   for (const box of boxes) {
     if (!box.active) continue;
     let dz = mod(box.z - pz, TRACK_LEN);
     if (dz > TRACK_LEN / 2) dz -= TRACK_LEN;
     if (Math.abs(dz) < 210 && Math.abs(state.playerX - box.lane) < 0.25) {
-      collectBox(box);
+      if (state.speed < ORB_MIN_SPEED) vanishOrb(box);
+      else collectBox(box);
     }
   }
 
@@ -7107,6 +7805,27 @@ function updatePlaying(dt) {
         life: rand(0.16, 0.34), max: 0.34, size: rand(1.8, 4),
         color: Math.random() < 0.5 ? 'boost' : 'spark', shape: 'circle', alpha: 0.9, grav: 0, drag: 0.5,
       });
+    }
+  } else if (state.throttle > 0) {
+    // 加速尾焰碎屑：按住 ↑ 加速时排气口持续喷出细小火星与淡烟
+    state.exhaustAcc += dt * 24;
+    while (state.exhaustAcc >= 1) {
+      state.exhaustAcc -= 1;
+      const side = Math.random() < 0.5 ? -1 : 1;
+      spawnParticle({
+        x: W / 2 + side * 67 * bm.k + rand(-3, 3), y: bm.baseY - 30 * bm.k,
+        vx: side * rand(8, 34) + rand(-16, 16), vy: rand(90, 210),
+        life: rand(0.16, 0.34), max: 0.34, size: rand(1.8, 3.8),
+        color: Math.random() < 0.62 ? 'spark' : 'boost', shape: 'circle', alpha: 0.85, grav: 0, drag: 0.6,
+      });
+      if (Math.random() < 0.22) {
+        spawnParticle({
+          x: W / 2 + side * 67 * bm.k + rand(-4, 4), y: bm.baseY - 26 * bm.k,
+          vx: side * rand(6, 22), vy: rand(70, 140),
+          life: rand(0.3, 0.5), max: 0.5, size: rand(6, 10),
+          color: 'smoke', shape: 'circle', alpha: 0.28, grav: -18, drag: 1.3,
+        });
+      }
     }
   } else {
     state.exhaustAcc = 0;
@@ -7189,6 +7908,30 @@ function updateHudDom() {
   els.zoneChipSlope.textContent = '坡度 ' + (sl >= 0 ? '+' : '−') + Math.abs(sl).toFixed(1) + '%';
   els.gear.textContent = 'D' + state.gear;
   els.boostValue.textContent = String(Math.round(state.boost));
+  // 滞留警告与收车倒计时：对向车道 5 秒、道路外部 10 秒（同时触发时显示更紧迫的一项）
+  if (els.wrongwayWarn) {
+    let mode = '';
+    let leftSec = 0;
+    if (state.screen === 'playing' || state.screen === 'countdown') {
+      const onRem = state.oncomingTime > 0.0001 ? ONCOMING_LIMIT_SEC - state.oncomingTime : Infinity;
+      const offRem = state.offroadTime > 0.0001 ? OFFROAD_LIMIT_SEC - state.offroadTime : Infinity;
+      if (onRem !== Infinity || offRem !== Infinity) {
+        if (onRem <= offRem) { mode = 'oncoming'; leftSec = Math.max(0, onRem); }
+        else { mode = 'offroad'; leftSec = Math.max(0, offRem); }
+      }
+    }
+    els.wrongwayWarn.classList.toggle('show', !!mode);
+    els.wrongwayWarn.classList.toggle('offroad', mode === 'offroad');
+    if (mode) {
+      const badge = mode === 'offroad' ? '出界' : '逆行';
+      const text = mode === 'offroad' ? '离开道路' : '对向车道滞留';
+      if (els.wrongwayBadge && els.wrongwayBadge.textContent !== badge) els.wrongwayBadge.textContent = badge;
+      if (els.wrongwayText && els.wrongwayText.textContent !== text) els.wrongwayText.textContent = text;
+      const leftTxt = leftSec.toFixed(1);
+      if (els.wrongwayLeft && els.wrongwayLeft.textContent !== leftTxt) els.wrongwayLeft.textContent = leftTxt;
+    }
+  }
+  if (typeof drawNavMap === 'function') drawNavMap();
 }
 
 function updateEngineAudioFrame() {
@@ -7300,6 +8043,12 @@ function onKeyDown(e) {
   if (handled) e.preventDefault();
   Sound.unlock();
   if (Object.prototype.hasOwnProperty.call(keys, code)) keys[code] = true;
+  // 退出游戏界面打开时优先处理（Esc / Enter 返回主菜单，← → 切换排行难度）
+  if (handleExitKey(e)) return;
+  // 本地排行榜打开时优先处理（Esc 关闭，← → 切换难度，其它按键不传递给底层界面）
+  if (handleBoardKey(e)) return;
+  // 分享面板打开时优先处理（Esc 关闭，其它按键不传递给底层界面）
+  if (handleShareKey(e)) return;
   // 路线图打开时优先处理地图按键（Esc / M 关闭，Enter 出发）
   if (typeof handleRouteMapKey === 'function' && handleRouteMapKey(e)) return;
   if (e.repeat) return;
@@ -7310,6 +8059,14 @@ function onKeyDown(e) {
     if (state.screen === 'playing' || state.screen === 'countdown') {
       pauseGame();
       openRouteMap('pause');
+      return;
+    }
+  }
+
+  // 退出游戏（Q）：主菜单 / 暂停 / 结算界面可用，退出时展示目前的本地排行
+  if (code === 'KeyQ') {
+    if (state.screen === 'menu' || state.screen === 'paused' || state.screen === 'gameover') {
+      openExitScreen(state.screen);
       return;
     }
   }
@@ -7399,6 +8156,12 @@ function bindEvents() {
   els.againBtn.addEventListener('click', () => startGame());
   els.overMenuBtn.addEventListener('click', () => backToMenu());
   canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+  // 右上角 GitHub 图标：骑行中点击时先暂停，避免打开仓库时还在盲骑
+  $$('.github-link').forEach((link) => {
+    link.addEventListener('click', () => {
+      if (state.screen === 'playing' || state.screen === 'countdown') pauseGame();
+    });
+  });
 
   $$('#touch button').forEach((btn) => {
     const vk = btn.dataset.vkey;
@@ -7421,9 +8184,93 @@ function bindEvents() {
   });
 }
 
+/* ---------------- 渲染插值 ----------------
+ * 逻辑固定 60Hz 步进；渲染时在“上一次步进前 → 当前步进后”之间按剩余时间比例插值，
+ * 这样无论显示器是 60Hz / 120Hz / 144Hz，或帧间隔有波动，前方车辆与路面都能平滑移动，
+ * 不会出现一跳一跳的抖动。
+ */
+const rInterp = {
+  valid: false,
+  position: 0, playerX: 0, speed: 0, timeAbs: 0, lean: 0, steerVis: 0, pan: 0,
+  energyFlash: 0, dangerFlash: 0, shake: 0, crashWobble: 0,
+  carRefs: [], carZ: [],
+  sameRefs: [], sameZ: [],
+  boxRefs: [], boxZ: [],
+};
+
+function snapshotRenderPrev() {
+  rInterp.valid = true;
+  rInterp.position = state.position;
+  rInterp.playerX = state.playerX;
+  rInterp.speed = state.speed;
+  rInterp.timeAbs = state.timeAbs;
+  rInterp.lean = state.lean;
+  rInterp.steerVis = state.steerVis;
+  rInterp.pan = state.pan;
+  rInterp.energyFlash = state.energyFlash;
+  rInterp.dangerFlash = state.dangerFlash;
+  rInterp.shake = state.shake;
+  rInterp.crashWobble = state.crashWobble;
+  rInterp.carRefs = cars.slice();
+  rInterp.carZ = cars.map((c) => c.z);
+  rInterp.sameRefs = sameCars.slice();
+  rInterp.sameZ = sameCars.map((c) => c.z);
+  rInterp.boxRefs = boxes.slice();
+  rInterp.boxZ = boxes.map((b) => b.z);
+}
+
+function renderWithInterpolation(alpha) {
+  if (!rInterp.valid || alpha >= 0.999) { render(); return; }
+  const saved = {
+    position: state.position, playerX: state.playerX, speed: state.speed, timeAbs: state.timeAbs,
+    lean: state.lean, steerVis: state.steerVis, pan: state.pan,
+    energyFlash: state.energyFlash, dangerFlash: state.dangerFlash,
+    shake: state.shake, crashWobble: state.crashWobble,
+  };
+  const mix = (prev, cur, limit) => (Math.abs(cur - prev) > limit ? cur : prev + (cur - prev) * alpha);
+
+  let dPos = state.position - rInterp.position;
+  if (dPos > TRACK_LEN / 2) dPos -= TRACK_LEN;
+  else if (dPos < -TRACK_LEN / 2) dPos += TRACK_LEN;
+  state.position = Math.abs(dPos) > 4000 ? state.position : mod(rInterp.position + dPos * alpha, TRACK_LEN);
+  state.playerX = mix(rInterp.playerX, state.playerX, 0.6);
+  state.speed = mix(rInterp.speed, state.speed, 30);
+  state.timeAbs = mix(rInterp.timeAbs, state.timeAbs, 2);
+  state.lean = mix(rInterp.lean, state.lean, 0.6);
+  state.steerVis = mix(rInterp.steerVis, state.steerVis, 2);
+  state.pan = mix(rInterp.pan, state.pan, 3);
+  state.energyFlash = mix(rInterp.energyFlash, state.energyFlash, 1.5);
+  state.dangerFlash = mix(rInterp.dangerFlash, state.dangerFlash, 1.5);
+  state.shake = mix(rInterp.shake, state.shake, 60);
+  state.crashWobble = mix(rInterp.crashWobble, state.crashWobble, 0.6);
+
+  const restoreZ = [];
+  const mixList = (list, refs, prevZ) => {
+    for (let i = 0; i < list.length; i++) {
+      const o = list[i];
+      if (refs[i] !== o) continue;
+      let d = o.z - prevZ[i];
+      if (d > TRACK_LEN / 2) d -= TRACK_LEN;
+      else if (d < -TRACK_LEN / 2) d += TRACK_LEN;
+      if (Math.abs(d) > 1500) continue; // 重新投放 / 传送，不插值
+      restoreZ.push([o, o.z]);
+      o.z = mod(prevZ[i] + d * alpha, TRACK_LEN);
+    }
+  };
+  mixList(cars, rInterp.carRefs, rInterp.carZ);
+  mixList(sameCars, rInterp.sameRefs, rInterp.sameZ);
+  mixList(boxes, rInterp.boxRefs, rInterp.boxZ);
+
+  render();
+
+  for (const pair of restoreZ) pair[0].z = pair[1];
+  Object.assign(state, saved);
+}
+
 /* ---------------- 主循环 ---------------- */
 let lastFrameTs = 0;
 let simAcc = 0;
+let viewAlpha = 1; // 本帧渲染插值比例（供主画面与小导航图共用）
 
 function frame(now) {
   if (!lastFrameTs) lastFrameTs = now;
@@ -7433,17 +8280,19 @@ function frame(now) {
   simAcc += rawDt;
   let steps = 0;
   while (simAcc >= FIXED && steps < 6) {
+    snapshotRenderPrev();
     step(FIXED);
     simAcc -= FIXED;
     steps++;
   }
   if (steps >= 6) simAcc = 0;
+  viewAlpha = clamp(simAcc / FIXED, 0, 1);
 
   if (state.screen === 'playing' || state.screen === 'countdown' || state.screen === 'paused') {
     updateHudDom();
   }
   updateEngineAudioFrame();
-  render();
+  renderWithInterpolation(viewAlpha);
   window.requestAnimationFrame(frame);
 }
 
@@ -7491,6 +8340,7 @@ window.__cangling = {
     return { clock: state.orbClock, log: orbLog.slice(), activeCount: boxes.filter((b) => b.active).length };
   },
   TRACK_LEN, TOTAL_SEGS, PLAYER_Z, SEG_LEN,
+  ORB_MIN_SPEED, ORB_BASE_SCORE, orbRewardFor, ONCOMING_LIMIT_SEC, OFFROAD_LIMIT_SEC, ONCOMING_X,
 };
 
 
@@ -8255,7 +9105,7 @@ function updateMapSelectionUI() {
     const z = PLAN_ZONES[active];
     mapEls.tip.innerHTML = `<b>第 ${active + 1} 段 · ${z.name}</b>${z.tip}`;
   } else {
-    mapEls.tip.textContent = '悬停或点选路段，查看驾驶提示；能量球只在本侧车道出现，每分钟最多 2 颗';
+    mapEls.tip.textContent = '悬停或点选路段，查看驾驶提示；能量球只在本侧车道出现，每分钟最多 2 颗，需 ≥60 km/h 才能撞击，速度越快分越高';
   }
 }
 
@@ -8474,11 +9324,1439 @@ function initRouteMap() {
 }
 
 
+/* =====================================================================
+ *  07 · 分享战绩：战绩海报（Canvas 实时绘制）+ 系统分享 / 复制文案 / 复制链接 / 保存图片
+ * ===================================================================== */
+const SHARE_FALLBACK_URL = 'https://motorcycle.lucumt.info/';
+const shareState = {
+  open: false,
+  text: '',
+  url: '',
+  posterBlob: null,
+  posterPromise: null,
+  toastTimer: 0,
+};
+
+const shareEls = {
+  modal: $('#share-modal'),
+  openBtn: $('#share-btn'),
+  closeBtn: $('#share-close-btn'),
+  poster: $('#share-poster'),
+  summary: $('#share-summary'),
+  textBox: $('#share-text'),
+  nativeBtn: $('#share-native-btn'),
+  nativeLabel: $('#share-native-label'),
+  copyTextBtn: $('#share-copy-text-btn'),
+  copyLinkBtn: $('#share-copy-link-btn'),
+  savePosterBtn: $('#share-save-poster-btn'),
+  note: $('#share-capability-note'),
+  toast: $('#share-toast'),
+};
+
+function formatShareDate() {
+  const d = new Date();
+  const p = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}.${p(d.getMonth() + 1)}.${p(d.getDate())}`;
+}
+
+function getShareUrl() {
+  try {
+    const loc = window.location;
+    if ((loc.protocol === 'https:' || loc.protocol === 'http:') && loc.hostname && !/^(localhost|127\.0\.0\.1|0\.0\.0\.0)$/.test(loc.hostname)) {
+      let path = loc.pathname.replace(/index\.html?$/i, '');
+      if (!path.endsWith('/')) path += '/';
+      return loc.origin + path;
+    }
+  } catch (err) { /* ignore */ }
+  return SHARE_FALLBACK_URL;
+}
+
+function getShareAvgSpeed() {
+  return state.runTime > 0.2 ? state.distance / (state.runTime / 3600) : 0;
+}
+
+function shareData() {
+  const d = DIFFICULTY[state.difficulty] || DIFFICULTY.medium;
+  const night = settings.mode === 'night';
+  return {
+    score: state.peak,
+    diffName: d.name,
+    diffKey: d.key,
+    night,
+    modeName: night ? '星夜' : '白昼',
+    distanceText: state.distance.toFixed(2),
+    avg: Math.round(getShareAvgSpeed()),
+    timeText: fmtTime(state.runTime),
+    boxes: (state.counts && state.counts.box) || 0,
+    newRecord: !!state.newRecord,
+    rank: typeof state.recordRank === 'number' ? state.recordRank : -1,
+    dateText: formatShareDate(),
+  };
+}
+
+function buildShareText(data, url) {
+  const link = url || shareState.url || getShareUrl();
+  const lines = [
+    `我在《苍岭天路》山道摩托骑行中拿下 ${data.score} 分${data.newRecord ? '，刷新了个人纪录！' : '！'}`,
+    `难度：${data.diffName}｜${data.modeName}｜里程 ${data.distanceText} km｜平均时速 ${data.avg} km/h｜撞击能量球 ${data.boxes} 次`,
+    '穿越松林驿道、悬崖栈道、云脊大桥与鹰嘴陡坡，云在轮下，路在崖边。',
+    `来苍岭天路和我跑一趟山道：${link}`,
+  ];
+  return lines.join('\n');
+}
+
+function dataUrlToBlob(dataUrl) {
+  try {
+    const parts = dataUrl.split(',');
+    const mime = (parts[0].match(/:(.*?);/) || [])[1] || 'image/png';
+    const bin = atob(parts[1]);
+    const arr = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return new Blob([arr], { type: mime });
+  } catch (err) {
+    return null;
+  }
+}
+
+function canvasToBlob(canvas) {
+  return new Promise((resolve) => {
+    try {
+      if (canvas.toBlob) {
+        canvas.toBlob((blob) => {
+          if (blob) resolve(blob);
+          else resolve(dataUrlToBlob(canvas.toDataURL('image/png')));
+        }, 'image/png');
+      } else {
+        resolve(dataUrlToBlob(canvas.toDataURL('image/png')));
+      }
+    } catch (err) {
+      resolve(null);
+    }
+  });
+}
+
+/* 将本局战绩绘制为 720×1000 的竖版分享海报 */
+function drawSharePoster(data) {
+  const cv = shareEls.poster;
+  if (!cv) return;
+  const c = cv.getContext('2d');
+  const W = 720;
+  const H = 1000;
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  c.clearRect(0, 0, W, H);
+
+  const night = data.night;
+  const paper = '#F3ECD9';
+  const ink = '#152622';
+  const ink2 = '#40514A';
+  const ink3 = '#6E7B73';
+  const vermilion = '#E4572E';
+  const amber = '#F2B134';
+  const pineCol = '#1D4B42';
+  const dispFont = '"STKaiti","KaiTi","Kaiti SC","Songti SC","SimSun",serif';
+  const bodyFont = '"Microsoft YaHei","PingFang SC","SimHei",sans-serif';
+  const numFont = '"Bahnschrift","DIN Alternate","Arial Narrow",sans-serif';
+
+  /* ---------- 天空与天体 ---------- */
+  const sky = c.createLinearGradient(0, 0, 0, 660);
+  sky.addColorStop(0, night ? '#080F27' : '#2A7C99');
+  sky.addColorStop(0.55, night ? '#182C58' : '#7AC1D7');
+  sky.addColorStop(1, night ? '#48507E' : '#F5E9CA');
+  c.fillStyle = sky;
+  c.fillRect(0, 0, W, H);
+
+  if (night) {
+    for (let i = 0; i < 80; i++) {
+      const sx = hash(i * 3.7 + 1.1) * W;
+      const sy = hash(i * 7.3 + 2.2) * 470;
+      const sr = 0.8 + hash(i * 5.1 + 3.3) * 1.6;
+      c.globalAlpha = 0.3 + hash(i * 2.9 + 4.4) * 0.6;
+      c.fillStyle = '#F6EFD6';
+      c.beginPath();
+      c.arc(sx, sy, sr, 0, TAU);
+      c.fill();
+    }
+    c.globalAlpha = 1;
+  }
+
+  const bx = 606;
+  const by = 150;
+  const br = night ? 46 : 42;
+  const sp_halo = c.createRadialGradient(bx, by, br * 0.3, bx, by, br * 4.4);
+  sp_halo.addColorStop(0, night ? 'rgba(170,190,255,.42)' : 'rgba(255,225,150,.55)');
+  sp_halo.addColorStop(1, 'rgba(255,225,150,0)');
+  c.fillStyle = sp_halo;
+  c.beginPath();
+  c.arc(bx, by, br * 4.4, 0, TAU);
+  c.fill();
+  c.fillStyle = night ? '#F6EDD0' : '#FFF6D9';
+  c.beginPath();
+  c.arc(bx, by, br, 0, TAU);
+  c.fill();
+  if (night) {
+    c.fillStyle = 'rgba(180,190,220,.32)';
+    c.beginPath(); c.arc(bx - 14, by - 6, 9, 0, TAU); c.fill();
+    c.beginPath(); c.arc(bx + 13, by + 14, 6, 0, TAU); c.fill();
+  } else {
+    c.strokeStyle = 'rgba(255,246,217,.55)';
+    c.lineWidth = 2;
+    c.beginPath(); c.arc(bx, by, br * 1.4, 0, TAU); c.stroke();
+  }
+
+  /* ---------- 云朵 ---------- */
+  const sp_cloud = (cx, cy, s, alpha) => {
+    c.save();
+    c.globalAlpha = alpha;
+    c.fillStyle = night ? '#8A9BC8' : '#FFFBF0';
+    for (const b of [[-46, 6, 38, 14], [-10, -6, 42, 20], [30, -2, 36, 16], [60, 8, 30, 12], [4, 10, 56, 14]]) {
+      c.beginPath();
+      c.ellipse(cx + b[0] * s, cy + b[1] * s, b[2] * s, b[3] * s, 0, 0, TAU);
+      c.fill();
+    }
+    c.restore();
+  };
+  sp_cloud(122, 72, 0.95, night ? 0.15 : 0.82);
+  sp_cloud(430, 236, 0.68, night ? 0.1 : 0.5);
+  sp_cloud(630, 318, 0.5, night ? 0.08 : 0.36);
+
+  /* ---------- 远山 ---------- */
+  const sp_ridge = (baseY, amp, color, k, phase, offset) => {
+    c.beginPath();
+    c.moveTo(-20, baseY + amp + 30);
+    for (let x = -20; x <= W + 20; x += 12) {
+      const u = (x + offset) * k + phase;
+      const a = 0.56 * Math.pow(Math.abs(Math.sin(u)), 0.85);
+      const b = 0.27 * Math.pow(Math.abs(Math.sin(u * 2.17 + phase * 1.3)), 0.9);
+      const d = 0.17 * Math.pow(Math.abs(Math.sin(u * 4.3 + phase * 0.7)), 1);
+      const h = 0.22 + 0.78 * (a + b + d);
+      c.lineTo(x, baseY - amp * h);
+    }
+    c.lineTo(W + 20, baseY + amp + 30);
+    c.closePath();
+    c.fillStyle = color;
+    c.fill();
+  };
+  sp_ridge(474, 152, night ? '#2C426A' : '#9BC3BF', TAU / 560, 0.6, 0);
+  sp_ridge(518, 124, night ? '#1D3258' : '#5B9691', TAU / 380, 2.2, 80);
+  const sp_mg = c.createLinearGradient(0, 420, 0, 610);
+  sp_mg.addColorStop(0, night ? 'rgba(48,66,114,0)' : 'rgba(232,226,202,0)');
+  sp_mg.addColorStop(0.58, night ? 'rgba(54,74,128,.62)' : 'rgba(232,226,202,.64)');
+  sp_mg.addColorStop(1, night ? 'rgba(40,58,104,0)' : 'rgba(232,226,202,0)');
+  c.fillStyle = sp_mg;
+  c.fillRect(0, 420, W, 200);
+  sp_ridge(560, 82, night ? '#11213E' : '#2F6963', TAU / 260, 4.1, 160);
+
+  /* ---------- 近景与山道 ---------- */
+  const sp_gg = c.createLinearGradient(0, 558, 0, H);
+  sp_gg.addColorStop(0, night ? '#16303B' : '#4A7457');
+  sp_gg.addColorStop(1, night ? '#0A1522' : '#2C5640');
+  c.fillStyle = sp_gg;
+  c.fillRect(0, 558, W, H - 558);
+
+  // 两侧松林剪影
+  const sp_pine = (px, py, s, color) => {
+    c.fillStyle = color;
+    for (let k = 0; k < 3; k++) {
+      const yy = py - k * s * 0.74;
+      const hw = s * (1.05 - k * 0.2);
+      c.beginPath();
+      c.moveTo(px, yy - s * 1.45);
+      c.lineTo(px + hw, yy);
+      c.lineTo(px - hw, yy);
+      c.closePath();
+      c.fill();
+    }
+  };
+  for (const t of [[38, 572, 26], [86, 580, 34], [142, 590, 24], [684, 566, 24], [652, 590, 34], [606, 600, 22]]) {
+    sp_pine(t[0], t[1], t[2], night ? '#0B2030' : '#1F4A3C');
+  }
+
+  const sp_roadPath = () => {
+    c.beginPath();
+    c.moveTo(348, 566);
+    c.bezierCurveTo(326, 680, 232, 830, 104, H);
+    c.lineTo(616, H);
+    c.bezierCurveTo(488, 830, 394, 680, 372, 566);
+    c.closePath();
+  };
+  c.save();
+  c.lineJoin = 'round';
+  sp_roadPath();
+  c.strokeStyle = '#E4572E';
+  c.lineWidth = 28;
+  c.stroke();
+  sp_roadPath();
+  c.strokeStyle = '#F3ECD9';
+  c.lineWidth = 15;
+  c.stroke();
+  c.restore();
+  sp_roadPath();
+  c.fillStyle = night ? '#1B2337' : '#343B3E';
+  c.fill();
+  // 中央双黄线
+  c.strokeStyle = '#F2B134';
+  c.lineWidth = 4;
+  c.beginPath(); c.moveTo(355, 572); c.lineTo(348, H); c.stroke();
+  c.beginPath(); c.moveTo(365, 572); c.lineTo(376, H); c.stroke();
+
+  // 顶部暗化渐变，保证标题可读
+  const sp_topShade = c.createLinearGradient(0, 0, 0, 300);
+  sp_topShade.addColorStop(0, 'rgba(6,20,22,.58)');
+  sp_topShade.addColorStop(0.55, 'rgba(6,20,22,.26)');
+  sp_topShade.addColorStop(1, 'rgba(6,20,22,0)');
+  c.fillStyle = sp_topShade;
+  c.fillRect(0, 0, W, 300);
+
+  /* ---------- 顶部品牌与标题 ---------- */
+  c.fillStyle = 'rgba(8,20,20,.42)';
+  rrect(c, 40, 34, 360, 46, 23);
+  c.fill();
+  c.fillStyle = amber;
+  rrect(c, 45, 39, 82, 36, 7);
+  c.fill();
+  c.fillStyle = '#12231F';
+  c.font = `800 25px ${numFont}`;
+  c.textAlign = 'center';
+  c.textBaseline = 'middle';
+  c.fillText('G318', 86, 58);
+  c.fillStyle = '#F7F0DE';
+  c.font = `700 19px ${bodyFont}`;
+  c.textAlign = 'left';
+  c.fillText('苍岭风景道 · 山道摩托骑行', 142, 58);
+
+  c.fillStyle = 'rgba(8,20,20,.42)';
+  rrect(c, 596, 34, 84, 46, 23);
+  c.fill();
+  c.fillStyle = '#F7F0DE';
+  c.font = `700 20px ${bodyFont}`;
+  c.textAlign = 'center';
+  c.fillText(data.modeName, 638, 58);
+
+  // 标题
+  c.textAlign = 'left';
+  c.textBaseline = 'alphabetic';
+  c.fillStyle = 'rgba(3,12,12,.32)';
+  c.font = `700 100px ${dispFont}`;
+  c.fillText('苍岭天路', 44, 192);
+  c.fillStyle = '#F8F1DF';
+  c.fillText('苍岭天路', 40, 187);
+
+  // 朱红印章
+  c.save();
+  c.translate(496, 98);
+  c.rotate(0.07);
+  c.fillStyle = vermilion;
+  rrect(c, 0, 0, 60, 102, 8);
+  c.fill();
+  c.strokeStyle = 'rgba(251,239,217,.82)';
+  c.lineWidth = 3;
+  rrect(c, 5, 5, 50, 92, 5);
+  c.stroke();
+  c.fillStyle = '#FBEFD9';
+  c.font = `700 33px ${dispFont}`;
+  c.textAlign = 'center';
+  c.textBaseline = 'middle';
+  c.fillText('摩', 30, 31);
+  c.fillText('旅', 30, 70);
+  c.restore();
+
+  c.fillStyle = amber;
+  c.font = `600 25px ${dispFont}`;
+  c.textAlign = 'left';
+  c.textBaseline = 'alphabetic';
+  c.fillText('云在轮下，路在崖边。', 46, 250);
+
+  /* ---------- 中央纸质战绩单 ---------- */
+  const px = 40;
+  const py = 284;
+  const pw = 640;
+  const ph = 524;
+  c.save();
+  c.shadowColor = 'rgba(0,0,0,.34)';
+  c.shadowBlur = 26;
+  c.shadowOffsetY = 10;
+  c.fillStyle = paper;
+  rrect(c, px, py, pw, ph, 20);
+  c.fill();
+  c.restore();
+  c.save();
+  c.strokeStyle = 'rgba(21,38,34,.22)';
+  c.lineWidth = 2;
+  c.setLineDash([8, 8]);
+  rrect(c, px + 14, py + 14, pw - 28, ph - 28, 12);
+  c.stroke();
+  c.restore();
+
+  // 积分标签
+  c.fillStyle = ink2;
+  c.font = `700 20px ${bodyFont}`;
+  c.textAlign = 'left';
+  c.textBaseline = 'alphabetic';
+  c.fillText('本局最高积分', px + 38, py + 56);
+
+  // 大号积分（位数多时自动缩小）
+  const scoreStr = String(data.score);
+  let scoreSize = 138;
+  c.font = `800 ${scoreSize}px ${numFont}`;
+  while (c.measureText(scoreStr).width > 336 && scoreSize > 78) {
+    scoreSize -= 8;
+    c.font = `800 ${scoreSize}px ${numFont}`;
+  }
+  c.fillStyle = ink;
+  c.fillText(scoreStr, px + 32, py + 176);
+  const scoreW = c.measureText(scoreStr).width;
+  c.fillStyle = ink2;
+  c.font = `700 26px ${bodyFont}`;
+  c.fillText('分', px + 32 + scoreW + 10, py + 174);
+
+  // 右上角：新纪录印章或英雄榜名次
+  if (data.newRecord) {
+    c.save();
+    c.translate(px + pw - 176, py + 64);
+    c.rotate(-0.09);
+    c.strokeStyle = vermilion;
+    c.lineWidth = 4;
+    rrect(c, 0, 0, 138, 54, 8);
+    c.stroke();
+    c.fillStyle = vermilion;
+    c.font = `700 32px ${dispFont}`;
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    c.fillText('新纪录', 69, 28);
+    c.restore();
+  } else if (data.rank >= 0) {
+    c.fillStyle = pineCol;
+    rrect(c, px + pw - 196, py + 66, 158, 46, 23);
+    c.fill();
+    c.fillStyle = '#F3ECD9';
+    c.font = `700 20px ${bodyFont}`;
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    c.fillText(`英雄榜第 ${data.rank + 1} 名`, px + pw - 117, py + 90);
+  }
+
+  // 难度 / 模式胶囊（积分下方）
+  const sp_drawChip = (label, bg, fg, rightX, y) => {
+    c.font = `700 20px ${bodyFont}`;
+    const tw = c.measureText(label).width + 34;
+    c.fillStyle = bg;
+    rrect(c, rightX - tw, y, tw, 40, 20);
+    c.fill();
+    c.fillStyle = fg;
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    c.fillText(label, rightX - tw / 2, y + 21);
+    return rightX - tw - 10;
+  };
+  const chipY = py + 192;
+  let cxRight = px + pw - 38;
+  cxRight = sp_drawChip(data.modeName, night ? '#243457' : '#2A7C99', '#F6EFD9', cxRight, chipY);
+  sp_drawChip(`难度 · ${data.diffName}`, pineCol, '#F3ECD9', cxRight, chipY);
+  c.fillStyle = ink3;
+  c.font = `600 16px ${bodyFont}`;
+  c.textAlign = 'left';
+  c.textBaseline = 'middle';
+  c.fillText(`分享于 ${data.dateText}`, px + 38, chipY + 21);
+
+  // 分隔线
+  const sp_dashedLine = (y) => {
+    c.save();
+    c.strokeStyle = 'rgba(21,38,34,.24)';
+    c.lineWidth = 2;
+    c.setLineDash([6, 6]);
+    c.beginPath();
+    c.moveTo(px + 34, y);
+    c.lineTo(px + pw - 34, y);
+    c.stroke();
+    c.restore();
+  };
+  sp_dashedLine(py + 252);
+
+  // 四项关键数据
+  const sp_stats = [
+    ['行驶里程', data.distanceText, 'km'],
+    ['平均时速', String(data.avg), 'km/h'],
+    ['撞击能量球', String(data.boxes), '次'],
+    ['骑行用时', data.timeText, ''],
+  ];
+  const sp_colW = (pw - 68) / 4;
+  sp_stats.forEach((st, i) => {
+    const cx = px + 38 + i * sp_colW;
+    c.textAlign = 'left';
+    c.textBaseline = 'alphabetic';
+    c.fillStyle = ink3;
+    c.font = `600 18px ${bodyFont}`;
+    c.fillText(st[0], cx, py + 294);
+    c.fillStyle = ink;
+    c.font = `800 40px ${numFont}`;
+    const vw = c.measureText(st[1]).width;
+    c.fillText(st[1], cx, py + 342);
+    if (st[2]) {
+      c.fillStyle = ink2;
+      c.font = `600 16px ${bodyFont}`;
+      c.fillText(st[2], cx + vw + 5, py + 341);
+    }
+    if (i > 0) {
+      c.strokeStyle = 'rgba(21,38,34,.14)';
+      c.lineWidth = 1.5;
+      c.beginPath();
+      c.moveTo(cx - 14, py + 274);
+      c.lineTo(cx - 14, py + 350);
+      c.stroke();
+    }
+  });
+  sp_dashedLine(py + 368);
+
+  // 路线足迹
+  c.fillStyle = ink2;
+  c.font = `700 19px ${bodyFont}`;
+  c.textAlign = 'left';
+  c.textBaseline = 'alphabetic';
+  c.fillText('路线足迹 · 单圈 1.98 km', px + 38, py + 398);
+
+  const sp_zoneCols = ['#2F8A66', '#E0802F', '#2E86C8', '#D8472B', '#C96A2B', '#2F8A66'];
+  const sp_routePts = [
+    [px + 48, py + 444], [px + 140, py + 432], [px + 224, py + 452],
+    [px + 316, py + 426], [px + 402, py + 446], [px + 486, py + 428], [px + 592, py + 438],
+  ];
+  c.save();
+  c.lineCap = 'round';
+  for (let i = 0; i < 6; i++) {
+    const a = sp_routePts[i];
+    const b = sp_routePts[i + 1];
+    const mx = (a[0] + b[0]) / 2;
+    const my = (a[1] + b[1]) / 2 + (i % 2 === 0 ? 15 : -15);
+    c.strokeStyle = '#FAF4E6';
+    c.lineWidth = 13;
+    c.beginPath();
+    c.moveTo(a[0], a[1]);
+    c.quadraticCurveTo(mx, my, b[0], b[1]);
+    c.stroke();
+    c.strokeStyle = sp_zoneCols[i];
+    c.lineWidth = 7.5;
+    c.beginPath();
+    c.moveTo(a[0], a[1]);
+    c.quadraticCurveTo(mx, my, b[0], b[1]);
+    c.stroke();
+  }
+  sp_routePts.forEach((pt, i) => {
+    const last = i === sp_routePts.length - 1;
+    c.beginPath();
+    c.arc(pt[0], pt[1], i === 0 || last ? 9 : 7, 0, TAU);
+    c.fillStyle = i === 0 ? vermilion : sp_zoneCols[Math.min(5, i === 6 ? 5 : i)];
+    c.fill();
+    c.lineWidth = 3;
+    c.strokeStyle = paper;
+    c.stroke();
+  });
+  c.restore();
+
+  c.fillStyle = ink2;
+  c.font = `600 16px ${bodyFont}`;
+  c.textAlign = 'center';
+  c.textBaseline = 'alphabetic';
+  c.fillText('松林驿道 › 悬崖栈道 › 云脊大桥 › 鹰嘴陡坡 › 回音崖壁 › 下坡林道', px + pw / 2, py + 497);
+
+  /* ---------- 底部号召与链接 ---------- */
+  const sp_footShade = c.createLinearGradient(0, 792, 0, H);
+  sp_footShade.addColorStop(0, 'rgba(5,14,14,0)');
+  sp_footShade.addColorStop(1, 'rgba(5,14,14,.74)');
+  c.fillStyle = sp_footShade;
+  c.fillRect(0, 792, W, H - 792);
+
+  c.textAlign = 'left';
+  c.textBaseline = 'alphabetic';
+  c.fillStyle = '#F8F1DF';
+  c.font = `700 30px ${dispFont}`;
+  c.fillText('来苍岭天路，和我跑一趟山道', 46, 866);
+
+  let url = shareState.url || getShareUrl();
+  url = url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+  c.font = `700 22px ${numFont}`;
+  const uw = Math.min(400, c.measureText(url).width + 36);
+  c.fillStyle = 'rgba(8,20,20,.58)';
+  rrect(c, 44, 890, uw, 44, 22);
+  c.fill();
+  c.strokeStyle = 'rgba(242,177,52,.78)';
+  c.lineWidth = 2;
+  rrect(c, 44, 890, uw, 44, 22);
+  c.stroke();
+  c.fillStyle = amber;
+  c.textAlign = 'center';
+  c.textBaseline = 'middle';
+  c.fillText(url, 44 + uw / 2, 913);
+
+  c.textAlign = 'left';
+  c.fillStyle = '#F3ECD9';
+  c.font = `600 19px ${bodyFont}`;
+  c.fillText('打开即玩 · 无需下载', 44 + uw + 14, 913);
+
+  c.fillStyle = 'rgba(243,236,217,.8)';
+  c.font = `600 18px ${bodyFont}`;
+  c.textAlign = 'left';
+  c.textBaseline = 'alphabetic';
+  c.fillText(`G318 苍岭风景道 · 分享于 ${data.dateText}`, 46, 966);
+}
+
+function refreshSharePosterBlob() {
+  shareState.posterBlob = null;
+  const p = canvasToBlob(shareEls.poster).then((blob) => {
+    if (shareState.open) shareState.posterBlob = blob;
+    shareState.posterPromise = null;
+    return blob;
+  }).catch(() => null);
+  shareState.posterPromise = p;
+  return p;
+}
+
+async function ensureSharePosterBlob() {
+  if (shareState.posterBlob) return shareState.posterBlob;
+  if (shareState.posterPromise) return shareState.posterPromise;
+  return refreshSharePosterBlob();
+}
+
+async function copyTextToClipboard(text) {
+  try {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function' && (window.isSecureContext || location.protocol === 'file:')) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch (err) { /* 使用降级方案 */ }
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '-9999px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    const ok = document.execCommand('copy');
+    ta.remove();
+    return ok;
+  } catch (err) {
+    return false;
+  }
+}
+
+function showShareToast(msg, duration) {
+  const el = shareEls.toast;
+  if (!el) return;
+  if (shareState.toastTimer) {
+    window.clearTimeout(shareState.toastTimer);
+    shareState.toastTimer = 0;
+  }
+  if (!msg) {
+    el.classList.remove('show');
+    el.textContent = '';
+    return;
+  }
+  el.textContent = msg;
+  el.classList.add('show');
+  shareState.toastTimer = window.setTimeout(() => {
+    el.classList.remove('show');
+    shareState.toastTimer = 0;
+  }, duration || 3200);
+}
+
+function updateShareCapabilityUI() {
+  const hasNative = typeof navigator.share === 'function';
+  shareEls.nativeLabel.textContent = hasNative ? '分享给好友' : '复制文案并分享';
+  shareEls.note.textContent = hasNative
+    ? '点击「分享给好友」会唤起系统分享面板，可把海报与文案直接发给微信 / QQ / 短信等好友；也可以复制文案、复制链接或保存海报后手动分享。'
+    : '当前浏览器不支持系统分享面板：点击「分享给好友」会先复制分享文案（含游戏链接），粘贴给好友即可；也可以保存战绩海报后手动发送。';
+}
+
+function updateShareSummary(data) {
+  const pieces = [];
+  pieces.push(`本局最高积分 <b>${data.score}</b> 分`);
+  pieces.push(`<span class="share-badge">${data.diffName}</span>`);
+  pieces.push(`<span class="share-badge" style="background:${data.night ? '#243457' : '#2A7C99'}">${data.modeName}</span>`);
+  if (data.newRecord) pieces.push('<span class="share-badge new">新纪录</span>');
+  else if (data.rank >= 0) pieces.push(`<span class="share-badge">英雄榜第 ${data.rank + 1} 名</span>`);
+  shareEls.summary.innerHTML = pieces.join('');
+}
+
+function openShareModal() {
+  if (shareState.open) return;
+  if (mapState && mapState.open) return;
+  shareState.open = true;
+  shareState.posterBlob = null;
+  shareState.posterPromise = null;
+  const data = shareData();
+  shareState.url = getShareUrl();
+  shareState.text = buildShareText(data, shareState.url);
+  shareEls.textBox.textContent = shareState.text;
+  updateShareSummary(data);
+  drawSharePoster(data);
+  refreshSharePosterBlob();
+  updateShareCapabilityUI();
+  shareEls.modal.classList.remove('hidden');
+  retriggerSheet(shareEls.modal);
+  showShareToast('');
+  clearKeys();
+  Sound.sfxClick();
+  window.setTimeout(() => {
+    if (!shareState.open) return;
+    try { shareEls.nativeBtn.focus({ preventScroll: true }); } catch (err) { /* ignore */ }
+  }, 80);
+}
+
+function closeShareModal(silent) {
+  if (!shareState.open) {
+    if (shareEls.modal && shareEls.modal.classList) shareEls.modal.classList.add('hidden');
+    return;
+  }
+  shareState.open = false;
+  shareEls.modal.classList.add('hidden');
+  showShareToast('');
+  clearKeys();
+  if (!silent) {
+    Sound.sfxClick();
+    try { shareEls.openBtn.focus({ preventScroll: true }); } catch (err) { /* ignore */ }
+  }
+}
+
+function handleShareKey(e) {
+  if (!shareState.open) return false;
+  const code = e.code;
+  if (code === 'Escape') {
+    e.preventDefault();
+    closeShareModal();
+    return true;
+  }
+  if (code === 'Tab') return false;
+  clearKeys();
+  if (code === 'Space' || code === 'Enter' || code === 'ArrowUp' || code === 'ArrowDown' || code === 'ArrowLeft' || code === 'ArrowRight') {
+    e.preventDefault();
+  }
+  return true;
+}
+
+async function copyShareTextInternal() {
+  const text = shareState.text || buildShareText(shareData(), shareState.url || getShareUrl());
+  return copyTextToClipboard(text);
+}
+
+async function shareToFriends() {
+  Sound.sfxClick();
+  const data = shareData();
+  const url = shareState.url || getShareUrl();
+  const text = shareState.text || buildShareText(data, url);
+  if (typeof navigator.share === 'function') {
+    try {
+      let payload = { title: '苍岭天路 · 山道摩托骑行', text, url };
+      let blob = await ensureSharePosterBlob();
+      if (blob && typeof File === 'function' && typeof navigator.canShare === 'function') {
+        try {
+          const file = new File([blob], `cangling-tianlu-score-${data.score}.png`, { type: 'image/png' });
+          if (navigator.canShare({ files: [file] })) {
+            // 附上海报图片可直接发到聊天 / 朋友圈；URL 已包含在文案中
+            payload = { title: '苍岭天路 · 山道摩托骑行', text, files: [file] };
+          }
+        } catch (err) { /* 退回纯文本 + 链接分享 */ }
+      }
+      await navigator.share(payload);
+      showShareToast('已唤起系统分享面板');
+      return;
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+      // 系统分享失败时自动退回复制文案
+    }
+  }
+  const ok = await copyShareTextInternal();
+  showShareToast(ok ? '已复制分享文案（含游戏链接），去粘贴给好友吧' : '复制失败，请长按文案框手动复制');
+}
+
+async function saveSharePoster() {
+  Sound.sfxClick();
+  const data = shareData();
+  const blob = await ensureSharePosterBlob();
+  if (!blob) {
+    showShareToast('海报生成失败，请稍后重试');
+    return;
+  }
+  try {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `cangling-tianlu-score-${data.score}.png`;
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    window.setTimeout(() => {
+      try { URL.revokeObjectURL(url); } catch (err) { /* ignore */ }
+    }, 4000);
+    showShareToast('战绩海报已开始下载；手机端也可长按预览图保存', 3800);
+  } catch (err) {
+    showShareToast('保存失败，请长按海报预览图保存');
+  }
+}
+
+function initShareFeature() {
+  if (!shareEls.modal || !shareEls.openBtn) return;
+  shareEls.openBtn.addEventListener('click', () => {
+    Sound.unlock();
+    openShareModal();
+  });
+  shareEls.closeBtn.addEventListener('click', () => closeShareModal());
+  shareEls.modal.addEventListener('click', (e) => {
+    if (e.target === shareEls.modal) closeShareModal();
+  });
+  shareEls.nativeBtn.addEventListener('click', shareToFriends);
+  shareEls.copyTextBtn.addEventListener('click', async () => {
+    const ok = await copyShareTextInternal();
+    if (ok) Sound.sfxClick();
+    showShareToast(ok ? '分享文案已复制，去粘贴给好友吧' : '复制失败，请长按文案框手动复制');
+  });
+  shareEls.copyLinkBtn.addEventListener('click', async () => {
+    const url = shareState.url || getShareUrl();
+    const ok = await copyTextToClipboard(url);
+    if (ok) Sound.sfxClick();
+    showShareToast(ok ? `游戏链接已复制：${url}` : '复制失败，请手动复制链接');
+  });
+  shareEls.savePosterBtn.addEventListener('click', saveSharePoster);
+  shareEls.textBox.addEventListener('click', () => {
+    try {
+      const range = document.createRange();
+      range.selectNodeContents(shareEls.textBox);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    } catch (err) { /* ignore */ }
+  });
+  if (window.__cangling) {
+    window.__cangling.share = {
+      open: openShareModal,
+      close: closeShareModal,
+      get state() { return shareState; },
+      getShareUrl,
+      buildText: () => shareState.text || buildShareText(shareData(), getShareUrl()),
+      getPosterBlob: ensureSharePosterBlob,
+    };
+  }
+}
+
+/* =====================================================================
+ *  08 · 骑行小导航图（HUD 实时位置） + 本地排行榜总览
+ * ===================================================================== */
+
+/* ---------------- 骑行小导航图 ---------------- */
+const NAV_W = 200;
+const NAVID = {
+  PAD: 9,
+  pts: [],
+  w: NAV_W,
+  h: 104,
+  ready: false,
+  lastZone: -1,
+  lastKm: '',
+};
+
+const navEls = {
+  box: $('#hud-navmap'),
+  canvas: $('#navmap-canvas'),
+  dot: $('#navmap-dot'),
+  zone: $('#navmap-zone'),
+  idx: $('#navmap-idx'),
+  km: $('#navmap-km'),
+};
+
+// 将“当前行驶到的路段小数序号（0..TOTAL_SEGS）”映射到路线采样点序号（0..ROUTE_SAMPLES.length-1）
+function navSegmentAt(segF) {
+  const segIdx = clamp(Math.floor(segF), 0, TOTAL_SEGS - 1);
+  const zi = zoneOfSegment(segIdx);
+  const z = PLAN_ZONES[zi];
+  const range = ROUTE_RANGES[zi];
+  const count = range.end - range.start;
+  const local = clamp((segF - z.segStart) / z.segs, 0, 1);
+  return { zi, z, f: range.start + local * (count - 1) };
+}
+
+function navPointAt(fidx) {
+  const pts = NAVID.pts;
+  const n = pts.length;
+  const f = clamp(fidx, 0, n - 1);
+  const i = Math.min(n - 2, Math.floor(f));
+  const t = f - i;
+  return { x: pts[i].x + (pts[i + 1].x - pts[i].x) * t, y: pts[i].y + (pts[i + 1].y - pts[i].y) * t };
+}
+
+// 沿路线采样点描出 [from, to] 区间（fidx 为浮点采样序号）
+function navTrace(c, from, to) {
+  c.beginPath();
+  const p0 = navPointAt(from);
+  c.moveTo(p0.x, p0.y);
+  if (to <= from) { c.lineTo(p0.x + 0.01, p0.y); return; }
+  const last = NAVID.pts.length - 1;
+  for (let i = Math.floor(from) + 1; i <= Math.min(last, Math.floor(to)); i++) c.lineTo(NAVID.pts[i].x, NAVID.pts[i].y);
+  const p1 = navPointAt(to);
+  c.lineTo(p1.x, p1.y);
+}
+
+function initNavMap() {
+  if (!navEls.canvas || !ROUTE_SAMPLES || !ROUTE_SAMPLES.length) return;
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  for (const p of ROUTE_SAMPLES) {
+    if (p.x < minX) minX = p.x;
+    if (p.x > maxX) maxX = p.x;
+    if (p.y < minY) minY = p.y;
+    if (p.y > maxY) maxY = p.y;
+  }
+  const spanX = Math.max(1, maxX - minX);
+  const spanY = Math.max(1, maxY - minY);
+  const pad = NAVID.PAD;
+  const k = (NAV_W - pad * 2) / spanX;
+  NAVID.w = NAV_W;
+  NAVID.h = Math.ceil(spanY * k + pad * 2);
+  NAVID.pts = ROUTE_SAMPLES.map((p) => ({ x: pad + (p.x - minX) * k, y: pad + (p.y - minY) * k }));
+  NAVID.ready = true;
+  NAVID.lastZone = -1;
+  NAVID.lastKm = '';
+  navEls.canvas.style.aspectRatio = `${NAVID.w} / ${NAVID.h}`;
+}
+
+// 小导航图使用与主画面一致的渲染插值位置，位置指针移动才够平滑
+function navViewLapZ() {
+  let pos = state.position;
+  if (rInterp.valid) {
+    let d = state.position - rInterp.position;
+    if (d > TRACK_LEN / 2) d -= TRACK_LEN;
+    else if (d < -TRACK_LEN / 2) d += TRACK_LEN;
+    if (Math.abs(d) <= 4000) pos = mod(rInterp.position + d * viewAlpha, TRACK_LEN);
+  }
+  return mod(pos + PLAYER_Z, TRACK_LEN);
+}
+
+function drawNavMap() {
+  if (!NAVID.ready) return;
+  const cv = navEls.canvas;
+  if (!cv) return;
+  const cw = cv.clientWidth;
+  const ch = cv.clientHeight;
+  if (cw < 10 || ch < 8) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const bw = Math.round(cw * dpr);
+  const bh = Math.round(ch * dpr);
+  if (cv.width !== bw || cv.height !== bh) {
+    cv.width = bw;
+    cv.height = bh;
+  }
+  const c = cv.getContext('2d');
+  const k = cw / NAVID.w;
+  const offY = (ch - NAVID.h * k) / 2;
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  c.clearRect(0, 0, bw, bh);
+  c.setTransform(dpr * k, 0, 0, dpr * k, 0, dpr * offY);
+  c.lineJoin = 'round';
+  c.lineCap = 'round';
+
+  const lapZ = navViewLapZ();
+  const segF = lapZ / SEG_LEN;
+  const info = navSegmentAt(segF);
+  const curF = info.f;
+  const pts = NAVID.pts;
+  const last = pts.length - 1;
+
+  // 底层暗色衬底，让路线从面板底色中分离出来
+  navTrace(c, 0, last);
+  c.strokeStyle = 'rgba(4, 12, 11, .58)';
+  c.lineWidth = 7;
+  c.stroke();
+
+  // 已经骑过的路段：淡米色
+  navTrace(c, 0, curF);
+  c.strokeStyle = 'rgba(243, 236, 217, .36)';
+  c.lineWidth = 3;
+  c.stroke();
+
+  // 前方剩余路段：按路段着色，越靠近当前越鲜明
+  for (let zi = info.zi; zi < PLAN_ZONES.length; zi++) {
+    const z = PLAN_ZONES[zi];
+    const r = ROUTE_RANGES[zi];
+    const a = Math.max(r.start, curF);
+    const b = r.end - 1;
+    if (b - a <= 0.02) continue;
+    navTrace(c, a, b);
+    c.strokeStyle = z.color;
+    c.lineWidth = 3.8;
+    c.stroke();
+  }
+
+  // 起点 / 终点标记
+  const s0 = pts[0];
+  c.beginPath();
+  c.arc(s0.x, s0.y, 3.7, 0, TAU);
+  c.fillStyle = '#F7F0DE';
+  c.fill();
+  c.lineWidth = 1.6;
+  c.strokeStyle = '#E4572E';
+  c.stroke();
+  c.beginPath();
+  c.arc(s0.x, s0.y, 1.3, 0, TAU);
+  c.fillStyle = '#152622';
+  c.fill();
+
+  // 当前位置：方向光锥 + 脉冲圈 + 导航箭头
+  const pos = navPointAt(curF);
+  const ahead = navPointAt(Math.min(last, curF + 2.4));
+  const behind = navPointAt(Math.max(0, curF - 2.4));
+  let dx = ahead.x - behind.x;
+  let dy = ahead.y - behind.y;
+  if (Math.hypot(dx, dy) < 0.0005) { dx = 1; dy = 0; }
+  const ang = Math.atan2(dy, dx);
+  const pulse = 0.5 + 0.5 * Math.sin(state.timeAbs * 5.4);
+
+  c.save();
+  c.translate(pos.x, pos.y);
+  c.rotate(ang);
+  const cone = c.createRadialGradient(0, 0, 0, 0, 0, 26);
+  cone.addColorStop(0, 'rgba(255, 209, 102, .5)');
+  cone.addColorStop(0.55, 'rgba(255, 190, 80, .18)');
+  cone.addColorStop(1, 'rgba(255, 190, 80, 0)');
+  c.fillStyle = cone;
+  c.beginPath();
+  c.moveTo(0, 0);
+  c.arc(0, 0, 26, -0.44, 0.44);
+  c.closePath();
+  c.fill();
+  c.beginPath();
+  c.arc(0, 0, 6.2 + pulse * 5.2, 0, TAU);
+  c.strokeStyle = `rgba(255, 209, 102, ${(0.6 * (1 - pulse)).toFixed(3)})`;
+  c.lineWidth = 1.5;
+  c.stroke();
+  c.beginPath();
+  c.arc(0, 0, 6.6, 0, TAU);
+  c.fillStyle = 'rgba(247, 240, 222, .96)';
+  c.fill();
+  c.beginPath();
+  c.moveTo(5.2, 0);
+  c.lineTo(-3.8, 3.9);
+  c.lineTo(-1.8, 0);
+  c.lineTo(-3.8, -3.9);
+  c.closePath();
+  c.fillStyle = '#E4572E';
+  c.fill();
+  c.lineWidth = 0.9;
+  c.strokeStyle = '#152622';
+  c.stroke();
+  c.restore();
+
+  // 顶部：当前路段名与路段序号
+  if (NAVID.lastZone !== info.zi) {
+    NAVID.lastZone = info.zi;
+    if (navEls.zone) navEls.zone.textContent = info.z.name;
+    if (navEls.idx) navEls.idx.textContent = `${info.zi + 1}/${PLAN_ZONES.length}`;
+    if (navEls.dot) navEls.dot.style.background = info.z.color;
+  }
+  // 底部：本圈已骑里程
+  const km = ((lapZ / TRACK_LEN) * ROUTE_KM).toFixed(2);
+  if (km !== NAVID.lastKm) {
+    NAVID.lastKm = km;
+    if (navEls.km) navEls.km.textContent = km;
+  }
+}
+
+/* ---------------- 本地排行榜总览 ---------------- */
+const boardModal = {
+  open: false,
+  difficulty: 'medium',
+  highlightId: '',
+  clearArmed: false,
+  clearTimer: 0,
+};
+
+const boardEls = {
+  modal: $('#board-modal'),
+  closeBtn: $('#board-close-btn'),
+  summary: $('#board-summary'),
+  tabs: $('#board-tabs'),
+  note: $('#board-modal-note'),
+  list: $('#board-list'),
+  clearBtn: $('#board-clear-btn'),
+  menuAll: $('#menu-board-all'),
+  overAll: $('#over-board-all'),
+};
+
+const BOARD_TAB_ORDER = ['easy', 'medium', 'hard'];
+
+function formatRecordDate(ts) {
+  const t = Number(ts) || 0;
+  if (t <= 0) return '—';
+  const d = new Date(t);
+  if (Number.isNaN(d.getTime())) return '—';
+  const p = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
+function boardListFor(diff) {
+  // board 全局已按“最高积分 → 里程 → 用时 → 时间”排序，筛选后顺序保持一致
+  return board.filter((r) => r.difficulty === diff);
+}
+
+function resetBoardClear() {
+  boardModal.clearArmed = false;
+  if (boardModal.clearTimer) {
+    window.clearTimeout(boardModal.clearTimer);
+    boardModal.clearTimer = 0;
+  }
+  if (boardEls.clearBtn) {
+    boardEls.clearBtn.classList.remove('confirm');
+    boardEls.clearBtn.textContent = '清空该难度记录';
+  }
+}
+
+// 通用榜单面板渲染：本地排行榜弹窗与退出游戏界面共用
+function renderBoardPanel(panel, diff, highlightId) {
+  const d = DIFFICULTY[diff] || DIFFICULTY.medium;
+  const list = boardListFor(diff);
+  let sumDist = 0;
+  let sumBox = 0;
+  let topScore = 0;
+  for (const r of list) {
+    sumDist += Number(r.distance) || 0;
+    sumBox += Number(r.boxes) || 0;
+    if (r.score > topScore) topScore = r.score;
+  }
+  panel.summary.innerHTML =
+    `<div class="board-sum-item"><span>${d.name} · 本地记录</span><b>${list.length}<small>条</small></b></div>` +
+    `<div class="board-sum-item hot"><span>最高积分</span><b>${list.length ? topScore + '<small>分</small>' : '—'}</b></div>` +
+    `<div class="board-sum-item"><span>累计里程</span><b>${sumDist.toFixed(2)}<small>km</small></b></div>` +
+    `<div class="board-sum-item"><span>累计能量球</span><b>${sumBox}<small>次</small></b></div>`;
+  if (panel.note) panel.note.textContent = `三档难度共 ${board.length} 条本地记录 · 每档最多保留 20 名 · 按最高积分排序`;
+  if (panel.tabs) {
+    $$('.board-tab', panel.tabs).forEach((btn) => {
+      const on = btn.dataset.diff === diff;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  if (!list.length) {
+    panel.list.innerHTML =
+      `<li class="board-empty-row"><b>暂无本地记录</b><span>以「${d.name}」难度完成一局，成绩会自动保存在这台设备。</span></li>`;
+  } else {
+    panel.list.innerHTML = list.slice(0, 20).map((r, i) => {
+      const rank = i + 1;
+      const medal = rank <= 3
+        ? `<span class="br-medal m${rank}">${rank}</span>`
+        : `<span class="br-rank-num">${String(rank).padStart(2, '0')}</span>`;
+      const cur = r.id && highlightId && r.id === highlightId ? ' current' : '';
+      const night = r.mode === 'night';
+      return `<li class="board-row${cur}">` +
+        `<span class="br-rank">${medal}</span>` +
+        `<span class="br-score"><b>${r.score}</b><small>分</small>${cur ? '<i class="br-now">本局</i>' : ''}</span>` +
+        `<span class="br-dist">${Number(r.distance).toFixed(2)} km</span>` +
+        `<span class="br-time">${fmtTime(Number(r.time) || 0)}</span>` +
+        `<span class="br-box">${Number(r.boxes) || 0} 次</span>` +
+        `<span class="br-mode"><em class="br-chip ${night ? 'night' : 'day'}">${night ? '星夜' : '白昼'}</em></span>` +
+        `<span class="br-date">${formatRecordDate(r.date)}</span>` +
+        '</li>';
+    }).join('');
+  }
+  return list;
+}
+
+function renderBoardModal() {
+  if (!boardEls.modal) return;
+  const list = renderBoardPanel(boardEls, boardModal.difficulty, boardModal.highlightId);
+  resetBoardClear();
+  boardEls.clearBtn.disabled = list.length === 0;
+  boardEls.clearBtn.style.visibility = list.length === 0 ? 'hidden' : 'visible';
+}
+
+function setBoardTab(diff) {
+  if (!DIFFICULTY[diff] || boardModal.difficulty === diff) return;
+  boardModal.difficulty = diff;
+  renderBoardModal();
+}
+
+function openBoardModal(diff, highlightId) {
+  if (!boardEls.modal) return;
+  if (shareState.open && typeof closeShareModal === 'function') closeShareModal(true);
+  boardModal.open = true;
+  boardModal.difficulty = DIFFICULTY[diff] ? diff : settings.difficulty;
+  boardModal.highlightId = highlightId || '';
+  renderBoardModal();
+  boardEls.modal.classList.remove('hidden');
+  retriggerSheet(boardEls.modal);
+  clearKeys();
+  Sound.sfxClick();
+  const active = $('.board-tab.active', boardEls.tabs);
+  if (active) {
+    try { active.focus({ preventScroll: true }); } catch (err) { /* ignore */ }
+  }
+}
+
+function closeBoardModal(silent) {
+  if (!boardModal.open) {
+    if (boardEls.modal && boardEls.modal.classList) boardEls.modal.classList.add('hidden');
+    return;
+  }
+  boardModal.open = false;
+  boardEls.modal.classList.add('hidden');
+  resetBoardClear();
+  clearKeys();
+  if (!silent) Sound.sfxClick();
+}
+
+function handleBoardKey(e) {
+  if (!boardModal.open) return false;
+  const code = e.code;
+  if (code === 'Escape') {
+    e.preventDefault();
+    closeBoardModal();
+    return true;
+  }
+  if (code === 'Tab') return false;
+  clearKeys();
+  if (code === 'ArrowLeft' || code === 'ArrowRight') {
+    e.preventDefault();
+    const idx = BOARD_TAB_ORDER.indexOf(boardModal.difficulty);
+    const next = BOARD_TAB_ORDER[(idx + (code === 'ArrowRight' ? 1 : BOARD_TAB_ORDER.length - 1)) % BOARD_TAB_ORDER.length];
+    setBoardTab(next);
+    const active = $('.board-tab.active', boardEls.tabs);
+    if (active) {
+      try { active.focus({ preventScroll: true }); } catch (err) { /* ignore */ }
+    }
+    return true;
+  }
+  if (code === 'Space' || code === 'Enter' || code === 'ArrowUp' || code === 'ArrowDown') e.preventDefault();
+  return true;
+}
+
+function clearBoardForCurrent() {
+  if (!boardEls.clearBtn || boardEls.clearBtn.disabled) return;
+  if (!boardModal.clearArmed) {
+    boardModal.clearArmed = true;
+    boardEls.clearBtn.classList.add('confirm');
+    boardEls.clearBtn.textContent = '再点一次确认清空';
+    if (boardModal.clearTimer) window.clearTimeout(boardModal.clearTimer);
+    boardModal.clearTimer = window.setTimeout(() => {
+      boardModal.clearTimer = 0;
+      resetBoardClear();
+    }, 3500);
+    Sound.sfxClick();
+    return;
+  }
+  const diff = boardModal.difficulty;
+  board = board.filter((r) => r.difficulty !== diff);
+  storeSet(BOARD_KEY, board);
+  boardModal.highlightId = '';
+  renderBoardModal();
+  // 同步刷新主菜单与结算面板里的前五榜单
+  if (els.menuBoard) renderBoard(els.menuBoard, null, settings.difficulty);
+  if (els.overBoard && state.screen === 'gameover') renderBoard(els.overBoard, state.lastRecordId, state.difficulty);
+  Sound.sfxClick();
+}
+
+function initBoardModal() {
+  if (!boardEls.modal) return;
+  if (boardEls.menuAll) {
+    boardEls.menuAll.addEventListener('click', () => {
+      Sound.unlock();
+      openBoardModal(settings.difficulty, '');
+    });
+  }
+  if (boardEls.overAll) {
+    boardEls.overAll.addEventListener('click', () => {
+      Sound.unlock();
+      openBoardModal(state.difficulty, state.lastRecordId);
+    });
+  }
+  boardEls.closeBtn.addEventListener('click', () => closeBoardModal());
+  boardEls.modal.addEventListener('click', (e) => {
+    if (e.target === boardEls.modal) closeBoardModal();
+  });
+  boardEls.tabs.addEventListener('click', (e) => {
+    const btn = e.target.closest ? e.target.closest('.board-tab') : null;
+    if (!btn) return;
+    if (btn.dataset.diff === boardModal.difficulty) return;
+    Sound.unlock();
+    Sound.sfxClick();
+    setBoardTab(btn.dataset.diff);
+  });
+  boardEls.clearBtn.addEventListener('click', clearBoardForCurrent);
+  if (window.__cangling) {
+    window.__cangling.boardUI = {
+      open: openBoardModal,
+      close: closeBoardModal,
+      state: boardModal,
+      render: renderBoardModal,
+    };
+    window.__cangling.navmap = {
+      get geometry() { return NAVID; },
+      sampleForLap: (lapZ) => navSegmentAt(lapZ / SEG_LEN),
+      viewLapZ: navViewLapZ,
+    };
+  }
+}
+
+/* =====================================================================
+ *  09 · 退出游戏（键盘按钮 Q / 按钮触发，退出时展示目前的本地排行）
+ * ===================================================================== */
+const exitState = { open: false, from: 'menu', difficulty: 'medium', closeTried: false };
+
+const exitEls = {
+  modal: $('#exit-screen'),
+  lede: $('#exit-lede'),
+  summary: $('#exit-summary'),
+  tabs: $('#exit-tabs'),
+  note: $('#exit-note'),
+  list: $('#exit-list'),
+  closeTabBtn: $('#exit-close-tab-btn'),
+  menuBtn: $('#exit-menu-btn'),
+  tip: $('#exit-tip'),
+};
+
+const EXIT_TIP_DEFAULT = '如果点击「关闭页面」没有自动关闭，请直接关闭浏览器标签页。本地排行仅保存在这台设备。';
+const EXIT_TIP_BLOCKED = '浏览器没有允许网页自动关闭标签页：请直接关闭此标签页（Ctrl / ⌘ + W），或点「返回主菜单」继续留在游戏。';
+
+function renderExitScreen() {
+  if (!exitEls.modal) return;
+  const diff = DIFFICULTY[exitState.difficulty] ? exitState.difficulty : settings.difficulty;
+  const highlightId = exitState.from === 'gameover' ? state.lastRecordId : '';
+  renderBoardPanel({ summary: exitEls.summary, tabs: exitEls.tabs, note: exitEls.note, list: exitEls.list }, diff, highlightId);
+  if (exitState.from === 'pause') {
+    exitEls.lede.innerHTML = `本次骑行到此收车：最高积分 <b>${state.peak}</b> 分 · 已行驶 <b>${state.distance.toFixed(2)}</b> km（中途退出不计入排行）。下面是这台设备上目前的本地排行：`;
+  } else if (exitState.from === 'gameover') {
+    exitEls.lede.innerHTML = `本局最高积分 <b>${state.peak}</b> 分，成绩已保存在本机。下面是这台设备上目前的本地排行：`;
+  } else {
+    exitEls.lede.innerHTML = '引擎熄火，山风先替你记着这一程。下面是这台设备上目前的本地排行：';
+  }
+}
+
+function openExitScreen(from) {
+  if (!exitEls.modal) return;
+  if (state.screen === 'playing' || state.screen === 'countdown') pauseGame();
+  if (boardModal.open) closeBoardModal(true);
+  if (shareState.open && typeof closeShareModal === 'function') closeShareModal(true);
+  exitState.open = true;
+  const origin = from || state.screen;
+  exitState.from = origin === 'gameover' ? 'gameover' : (origin === 'menu' ? 'menu' : 'pause');
+  exitState.difficulty = exitState.from === 'menu'
+    ? settings.difficulty
+    : (DIFFICULTY[state.difficulty] ? state.difficulty : settings.difficulty);
+  exitState.closeTried = false;
+  if (exitEls.tip) {
+    exitEls.tip.classList.remove('strong');
+    exitEls.tip.textContent = EXIT_TIP_DEFAULT;
+  }
+  renderExitScreen();
+  exitEls.modal.classList.remove('hidden');
+  retriggerSheet(exitEls.modal);
+  clearKeys();
+  Sound.unlock();
+  Sound.sfxClick();
+  Sound.setBgmState('menu');
+  const active = $('.board-tab.active', exitEls.tabs);
+  if (active) {
+    try { active.focus({ preventScroll: true }); } catch (err) { /* ignore */ }
+  }
+}
+
+function closeExitScreen(silent) {
+  if (!exitState.open) {
+    if (exitEls.modal && exitEls.modal.classList) exitEls.modal.classList.add('hidden');
+    return;
+  }
+  exitState.open = false;
+  exitEls.modal.classList.add('hidden');
+  clearKeys();
+  if (!silent) Sound.sfxClick();
+}
+
+function exitReturnToMenu() {
+  const from = exitState.from;
+  closeExitScreen(true);
+  Sound.sfxClick();
+  if (from !== 'menu' || state.screen !== 'menu') backToMenu();
+}
+
+function tryClosePage() {
+  Sound.sfxClick();
+  exitState.closeTried = true;
+  try { window.close(); } catch (err) { /* ignore */ }
+  // 多数浏览器只允许脚本关闭由脚本打开的窗口；若页面还在，提示用户手动关闭标签页
+  window.setTimeout(() => {
+    if (!exitState.open) return;
+    if (exitEls.tip) {
+      exitEls.tip.classList.add('strong');
+      exitEls.tip.textContent = EXIT_TIP_BLOCKED;
+    }
+  }, 140);
+}
+
+function handleExitKey(e) {
+  if (!exitState.open) return false;
+  const code = e.code;
+  if (code === 'Escape' || code === 'Enter') {
+    e.preventDefault();
+    exitReturnToMenu();
+    return true;
+  }
+  if (code === 'Tab') return false;
+  clearKeys();
+  if (code === 'ArrowLeft' || code === 'ArrowRight') {
+    e.preventDefault();
+    const idx = BOARD_TAB_ORDER.indexOf(exitState.difficulty);
+    const next = BOARD_TAB_ORDER[(idx + (code === 'ArrowRight' ? 1 : BOARD_TAB_ORDER.length - 1)) % BOARD_TAB_ORDER.length];
+    exitState.difficulty = next;
+    Sound.sfxClick();
+    renderExitScreen();
+    const active = $('.board-tab.active', exitEls.tabs);
+    if (active) {
+      try { active.focus({ preventScroll: true }); } catch (err) { /* ignore */ }
+    }
+    return true;
+  }
+  if (code === 'Space' || code === 'ArrowUp' || code === 'ArrowDown') e.preventDefault();
+  return true;
+}
+
+function initExitFeature() {
+  if (!exitEls.modal) return;
+  const bindOpen = (sel, from) => {
+    const el = $(sel);
+    if (el) el.addEventListener('click', () => { Sound.unlock(); openExitScreen(from); });
+  };
+  bindOpen('#menu-exit-btn', 'menu');
+  bindOpen('#pause-exit-btn', 'pause');
+  bindOpen('#over-exit-btn', 'gameover');
+  exitEls.closeTabBtn.addEventListener('click', tryClosePage);
+  exitEls.menuBtn.addEventListener('click', exitReturnToMenu);
+  exitEls.modal.addEventListener('click', (e) => {
+    if (e.target === exitEls.modal) exitReturnToMenu();
+  });
+  exitEls.tabs.addEventListener('click', (e) => {
+    const btn = e.target.closest ? e.target.closest('.board-tab') : null;
+    if (!btn || btn.dataset.diff === exitState.difficulty) return;
+    exitState.difficulty = btn.dataset.diff;
+    Sound.sfxClick();
+    renderExitScreen();
+  });
+  if (window.__cangling) {
+    window.__cangling.exitUI = {
+      open: openExitScreen,
+      close: closeExitScreen,
+      state: exitState,
+      tryClose: tryClosePage,
+    };
+  }
+}
+
 /* ---- 99_boot.js ---- */
 /* =====================================================================
  *  99 · 启动顺序：先初始化路线图数据与事件，再启动游戏主循环
  * ===================================================================== */
 initRouteMap();
+initNavMap();
+initBoardModal();
+initShareFeature();
+initExitFeature();
 initGame();
 
 })();
