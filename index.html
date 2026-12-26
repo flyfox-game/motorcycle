@@ -5326,7 +5326,7 @@ function cableHeightAt(b, p) {
   return midSag + (top - midSag) * u * u;
 }
 
-function drawBridgeTower(s, P, alpha) {
+function drawBridgeTower(s, P, alpha, showBanner) {
   if (!s || !s.valid) return;
   const nm = state.nightMix;
   const px = s.scale * H / 2;
@@ -5387,9 +5387,10 @@ function drawBridgeTower(s, P, alpha) {
     ctx.stroke();
   }
 
-  // 塔身欢迎横幅：挂在云脊大桥桥塔两道横梁（1560 与 2360）之间的牌匾
+  // 塔身欢迎横幅：挂在云脊大桥第一座桥塔两道横梁（1560 与 2360）之间的牌匾
   // 内容：欢迎访问飞狐的部落格  https://lucumt.info
-  {
+  // 只在第一座桥塔上出现（第二座桥塔不挂），保证一圈骑行经过大桥时横幅文字只出现一次、不频繁刷屏
+  if (showBanner) {
     const gapTop = baseY - (2360 - 69) * px;     // 上横梁下沿（横梁半高 69）
     const gapBot = baseY - (1560 + 69) * px;     // 下横梁上沿
     const gapH = gapBot - gapTop;
@@ -5601,7 +5602,7 @@ function drawBridgeSection(seg, s1, s2, P, alpha, n) {
   }
 
   // 桥塔
-  if (bp === b.t1 || bp === b.t2) drawBridgeTower(s1, P, alpha);
+  if (bp === b.t1 || bp === b.t2) drawBridgeTower(s1, P, alpha, bp === b.t1);
 
   ctx.restore();
 }
