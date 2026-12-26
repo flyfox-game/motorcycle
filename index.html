@@ -5387,6 +5387,74 @@ function drawBridgeTower(s, P, alpha) {
     ctx.stroke();
   }
 
+  // 塔身欢迎横幅：挂在云脊大桥桥塔两道横梁（1560 与 2360）之间的牌匾
+  // 内容：欢迎访问飞狐的部落格  https://lucumt.info
+  {
+    const gapTop = baseY - (2360 - 69) * px;     // 上横梁下沿（横梁半高 69）
+    const gapBot = baseY - (1560 + 69) * px;     // 下横梁上沿
+    const gapH = gapBot - gapTop;
+    if (gapH >= 9 && gapBot > 0 && gapTop < H) {
+      const innerL = leftX + pw * 1.2;
+      const innerR = rightX - pw * 1.2;
+      const innerW = Math.max(0, innerR - innerL);
+      const plateH = gapH * 0.9;
+      const padX = Math.max(4, plateH * 0.42);
+      const line1 = '欢迎访问飞狐的部落格';
+      const line2 = 'https://lucumt.info';
+      const font1 = (sz) => `800 ${sz}px "Microsoft YaHei", "PingFang SC", "SimHei", sans-serif`;
+      const font2 = (sz) => `700 ${sz}px "Bahnschrift", "Segoe UI", "Microsoft YaHei", sans-serif`;
+      let fs1 = plateH * 0.46;
+      let fs2 = plateH * 0.3;
+      ctx.font = font1(fs1);
+      const w1 = ctx.measureText(line1).width;
+      ctx.font = font2(fs2);
+      const w2 = ctx.measureText(line2).width;
+      const textW = Math.max(w1, w2);
+      const maxW = innerW * 0.84;
+      const fit = textW + padX * 2 > maxW ? Math.max(0.2, (maxW - padX * 2) / textW) : 1;
+      fs1 *= fit;
+      fs2 *= fit;
+      const plateW = Math.min(maxW, textW * fit + padX * 2);
+      const cx = s.x;
+      const plateTop = gapTop + (gapH - plateH) / 2;
+      const rad = Math.min(plateH * 0.2, Math.max(1.5, 14 * px));
+      // 深松绿牌面 + 金色描边
+      const pg = ctx.createLinearGradient(0, plateTop, 0, plateTop + plateH);
+      pg.addColorStop(0, '#1C5A4B');
+      pg.addColorStop(1, '#0D332B');
+      ctx.fillStyle = pg;
+      rrect(ctx, cx - plateW / 2, plateTop, plateW, plateH, rad);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(242, 177, 52, .95)';
+      ctx.lineWidth = Math.max(0.8, plateH * 0.05);
+      rrect(ctx, cx - plateW / 2, plateTop, plateW, plateH, rad);
+      ctx.stroke();
+      // 两端金色小圆钉
+      if (plateH >= 16) {
+        const dotR = Math.max(1.2, plateH * 0.055);
+        const dx = Math.min(padX * 0.42, plateW * 0.06);
+        ctx.fillStyle = 'rgba(242, 177, 52, .9)';
+        ctx.beginPath(); ctx.arc(cx - plateW / 2 + dx, plateTop + plateH / 2, dotR, 0, TAU); ctx.fill();
+        ctx.beginPath(); ctx.arc(cx + plateW / 2 - dx, plateTop + plateH / 2, dotR, 0, TAU); ctx.fill();
+      }
+      // 两行文字：中文欢迎语 + 网址
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.shadowColor = 'rgba(0, 0, 0, .45)';
+      ctx.shadowBlur = Math.max(0, plateH * 0.08);
+      ctx.shadowOffsetY = Math.max(0.5, plateH * 0.04);
+      ctx.fillStyle = '#FFE9A8';
+      ctx.font = font1(fs1);
+      ctx.fillText(line1, cx, plateTop + plateH * 0.34);
+      ctx.fillStyle = '#FFD166';
+      ctx.font = font2(fs2);
+      ctx.fillText(line2, cx, plateTop + plateH * 0.72);
+      ctx.shadowColor = 'transparent';
+      ctx.shadowBlur = 0;
+      ctx.shadowOffsetY = 0;
+    }
+  }
+
   // 下横梁中央的灯笼
   const ly = baseY - 1560 * px + 86 * px;
   const lr = Math.max(1.4, 120 * px);
